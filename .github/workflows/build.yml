@@ -1,0 +1,137 @@
+name: Build playtest
+
+# Builds the Windows .exe (zip) and the Android .apk on every push to main,
+# and publishes them on the "playtest" release:
+# https://github.com/shamsularefin707/sycophancy/releases/tag/playtest
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+env:
+  RENPY_VERSION: "8.6.2"
+  RENPY: /home/runner/renpy-sdk
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Restore Ren'Py SDK cache
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.RENPY }}
+          key: renpy-${{ env.RENPY_VERSION }}-rapt-v1
+
+      - name: Download Ren'Py SDK and RAPT
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          V="$RENPY_VERSION"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/$V/renpy-$V-sdk.tar.bz2"
+          curl -fsSL -o rapt.zip "https://www.renpy.org/dl/$V/renpy-$V-rapt.zip"
+          tar xjf sdk.tar.bz2
+          rm -rf "$RENPY" && mv "renpy-$V-sdk" "$RENPY"
+          mkdir rapt-unzip && unzip -q rapt.zip -d rapt-unzip
+          # The zip holds a single top-level folder; it becomes <sdk>/rapt.
+          root="$(find rapt-unzip -mindepth 1 -maxdepth 1 -type d | head -1)"
+          if [ -f "rapt-unzip/android.py" ]; then root="rapt-unzip"; fi
+          rm -rf "$RENPY/rapt" && mv "$root" "$RENPY/rapt"
+          ls "$RENPY" "$RENPY/rapt"
+
+      - name: Install the Android SDK through RAPT
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          cd "$RENPY"
+          PY="$RENPY/lib/py3-linux-x86_64/python"
+          chmod +x "$PY" lib/py3-linux-x86_64/* rapt/prototype/gradlew rapt/project/gradlew 2>/dev/null || true
+          # RAPT imports renpy.compat when run on its own; make it visible.
+          [ -e rapt/renpy ] || ln -s "$RENPY/renpy" rapt/renpy
+          sed -i '/import pygame_sdl2/d' rapt/android.py
+          cd rapt
+          RAPT_NO_TERMS=1 "$PY" -EO android.py installsdk
+          for f in prototype/gradle.properties project/gradle.properties; do
+            [ -f "$f" ] && sed -i -E 's/org\.gradle\.jvmargs=-Xmx[0-9]+g/org.gradle.jvmargs=-Xmx6g/' "$f" || true
+          done
+
+      - name: Stamp the build number
+        run: |
+          set -euo pipefail
+          N="${{ github.run_number }}"
+          jq --argjson n "$N" --arg v "0.1.$N" '.numeric_version = $n | .version = $v' android.json > android.tmp && mv android.tmp android.json
+          sed -i -E "s/^define config.version = \".*\"/define config.version = \"0.1.$N\"/" game/options.rpy
+          grep 'config.version' game/options.rpy
+
+      - name: Android signing key
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_KEYSTORE_B64:-}" ]; then
+            echo "$ANDROID_KEYSTORE_B64" | base64 -d > android.keystore
+            echo "Using the keystore from the ANDROID_KEYSTORE_B64 secret."
+          else
+            keytool -genkey -keystore android.keystore -alias android -keyalg RSA -keysize 2048 \
+              -keypass android -storepass android -dname "CN=Sycophancy playtest" -validity 20000
+            echo "::warning::No ANDROID_KEYSTORE_B64 secret: a fresh key was generated, so installing this APK over an older one needs an uninstall first."
+          fi
+          cp android.keystore bundle.keystore
+
+      - name: Lint
+        run: |
+          set -o pipefail
+          "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" lint 2>&1 | tee lint.txt
+
+      - name: Build Windows
+        run: |
+          set -euo pipefail
+          "$RENPY/renpy.sh" "$RENPY/launcher" distribute "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/dist" --package win
+          ls -la "$RUNNER_TEMP/dist"
+
+      - name: Build Android
+        run: |
+          set -euo pipefail
+          "$RENPY/renpy.sh" "$RENPY/launcher" android_build "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/dist"
+          ls -la "$RUNNER_TEMP/dist"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sycophancy-playtest-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/dist/*.zip
+            ${{ runner.temp }}/dist/*.apk
+          retention-days: 30
+
+      - name: Publish the "playtest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dist"
+          N="${{ github.run_number }}"
+          for f in *.zip; do mv "$f" "Sycophancy-Part1-Windows.zip"; done
+          for f in *.apk; do mv "$f" "Sycophancy-Part1-Android.apk"; done
+          gh release delete playtest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create playtest -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "Part 1 playtest (build $N)" \
+            --notes "Build $N from ${GITHUB_SHA::7}. Windows: unzip and run Sycophancy.exe. Android: open the .apk on the phone and allow installing from this source." \
+            Sycophancy-Part1-Windows.zip Sycophancy-Part1-Android.apk "$GITHUB_WORKSPACE/lint.txt"
