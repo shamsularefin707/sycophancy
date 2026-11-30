@@ -119,6 +119,10 @@ jobs:
       - name: Build Android
         id: android
         continue-on-error: true
+        env:
+          # RAPT's icon maker opens a (hidden) display.
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
         run: |
           set -eo pipefail
           "$RENPY/renpy.sh" "$RENPY/launcher" android_build "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/dist" 2>&1 | tee "$RUNNER_TEMP/logs/android.txt"
