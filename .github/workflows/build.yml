@@ -34,7 +34,7 @@ jobs:
 
       - name: Restore Ren'Py SDK cache
         id: sdk-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ${{ env.RENPY }}
           key: renpy-${{ env.RENPY_VERSION }}-rapt-v1
@@ -72,6 +72,13 @@ jobs:
             [ -f "$f" ] && sed -i -E 's/org\.gradle\.jvmargs=-Xmx[0-9]+g/org.gradle.jvmargs=-Xmx6g/' "$f" || true
           done
 
+      - name: Save Ren'Py SDK cache
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.RENPY }}
+          key: renpy-${{ env.RENPY_VERSION }}-rapt-v1
+
       - name: Stamp the build number
         run: |
           set -euo pipefail
@@ -98,19 +105,25 @@ jobs:
       - name: Lint
         run: |
           set -o pipefail
+          mkdir -p "$RUNNER_TEMP/logs"
           "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" lint 2>&1 | tee lint.txt
+          cp lint.txt "$RUNNER_TEMP/logs/lint.txt"
 
       - name: Build Windows
+        id: win
         run: |
-          set -euo pipefail
-          "$RENPY/renpy.sh" "$RENPY/launcher" distribute "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/dist" --package win
+          set -eo pipefail
+          "$RENPY/renpy.sh" "$RENPY/launcher" distribute "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/dist" --package win 2>&1 | tee "$RUNNER_TEMP/logs/windows.txt"
           ls -la "$RUNNER_TEMP/dist"
 
       - name: Build Android
+        id: android
+        continue-on-error: true
         run: |
-          set -euo pipefail
-          "$RENPY/renpy.sh" "$RENPY/launcher" android_build "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/dist"
+          set -eo pipefail
+          "$RENPY/renpy.sh" "$RENPY/launcher" android_build "$GITHUB_WORKSPACE" --dest "$RUNNER_TEMP/dist" 2>&1 | tee "$RUNNER_TEMP/logs/android.txt"
           ls -la "$RUNNER_TEMP/dist"
+          ls "$RUNNER_TEMP/dist"/*.apk
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -128,10 +141,22 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/dist"
           N="${{ github.run_number }}"
-          for f in *.zip; do mv "$f" "Sycophancy-Part1-Windows.zip"; done
-          for f in *.apk; do mv "$f" "Sycophancy-Part1-Android.apk"; done
+          files=()
+          for f in *.zip; do mv "$f" "Sycophancy-Part1-Windows.zip"; files+=("Sycophancy-Part1-Windows.zip"); done
+          for f in *.apk; do [ -e "$f" ] || continue; mv "$f" "Sycophancy-Part1-Android.apk"; files+=("Sycophancy-Part1-Android.apk"); done
+          note="Build $N from ${GITHUB_SHA::7}. Windows: unzip the whole folder and run Sycophancy.exe. Android: open the .apk on the phone and allow installing from this source."
+          if [ "${{ steps.android.outcome }}" != "success" ]; then note="$note (The Android build failed this time; see the ci-logs release.)"; fi
           gh release delete playtest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create playtest -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
-            --title "Part 1 playtest (build $N)" \
-            --notes "Build $N from ${GITHUB_SHA::7}. Windows: unzip and run Sycophancy.exe. Android: open the .apk on the phone and allow installing from this source." \
-            Sycophancy-Part1-Windows.zip Sycophancy-Part1-Android.apk "$GITHUB_WORKSPACE/lint.txt"
+            --title "Part 1 playtest (build $N)" --notes "$note" "${files[@]}"
+
+      - name: Publish build logs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/logs" 2>/dev/null || exit 0
+          for f in *.txt; do tail -c 900000 "$f" > "tail-$f"; done
+          gh release delete ci-logs --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create ci-logs -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "CI logs (build ${{ github.run_number }})" --notes "Logs from the latest build, for debugging." tail-*.txt
