@@ -107,8 +107,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/logs"
-          "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" lint 2>&1 | tee lint.txt
-          cp lint.txt "$RUNNER_TEMP/logs/lint.txt"
+          "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" lint 2>&1 | tee "$RUNNER_TEMP/logs/lint.txt"
 
       - name: Build Windows
         id: win
