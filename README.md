@@ -11,6 +11,8 @@ Every push to `main` builds the game on GitHub Actions and puts the files on the
 | File | For | How to play |
 | --- | --- | --- |
 | `Sycophancy-Part1-Windows.zip` | Windows | Unzip the whole folder, then run `Sycophancy.exe`. If SmartScreen warns, choose *More info → Run anyway*. |
+| `Sycophancy-Part1-Linux.deb` | Ubuntu, Mint, Debian | Double-click to install, or `sudo apt install ./Sycophancy-Part1-Linux.deb`. Start *Sycophancy* from the app menu, or run `sycophancy`. Remove with `sudo apt remove sycophancy`. |
+| `Sycophancy-Part1-Linux.tar.bz2` | Any 64-bit Linux | Extract it and run `Sycophancy.sh`. No install needed. |
 | `Sycophancy-Part1-Android.apk` | Android phones | Open the file on the phone and allow "install unknown apps" for your browser or file manager. |
 
 Builds are also kept for 30 days under each run on the **Actions** tab.
@@ -63,7 +65,7 @@ pick-three loops, and `If …:` / `Otherwise:` / `All paths continue:` branches.
 
 ## Building locally
 
-Open the folder in the Ren'Py 8.6 launcher and use *Build Distributions* (Windows) or *Android*.
+Open the folder in the Ren'Py 8.6 launcher and use *Build Distributions* (Windows, Linux) or *Android*.
 The CI workflow is `.github/workflows/build.yml`.
 
 ### Keeping the Android signature stable

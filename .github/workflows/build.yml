@@ -1,6 +1,7 @@
 name: Build playtest
 
-# Builds the Windows .exe (zip) and the Android .apk on every push to main,
+# Builds the Windows .exe (zip), the Linux .deb installer and .tar.bz2,
+# and the Android .apk on every push to main,
 # and publishes them on the "playtest" release:
 # https://github.com/shamsularefin707/sycophancy/releases/tag/playtest
 
@@ -116,6 +117,39 @@ jobs:
           "$RENPY/renpy.sh" "$RENPY/launcher" distribute "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/dist" --package win 2>&1 | tee "$RUNNER_TEMP/logs/windows.txt"
           ls -la "$RUNNER_TEMP/dist"
 
+      - name: Build Linux
+        id: linux
+        run: |
+          set -eo pipefail
+          "$RENPY/renpy.sh" "$RENPY/launcher" distribute "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/dist" --package linux 2>&1 | tee "$RUNNER_TEMP/logs/linux.txt"
+          ls -la "$RUNNER_TEMP/dist"
+
+      - name: Package the Linux installer (.deb)
+        run: |
+          set -euo pipefail
+          V="0.1.${{ github.run_number }}"
+          tarball="$(ls "$RUNNER_TEMP"/dist/*-linux.tar.bz2 | head -1)"
+          root="$RUNNER_TEMP/deb"
+          rm -rf "$root"
+          mkdir -p "$root/DEBIAN" "$root/opt" "$root/usr/bin" "$root/usr/share/applications" "$root/usr/share/icons/hicolor/512x512/apps"
+          tar xjf "$tarball" -C "$root/opt"
+          mv "$root"/opt/*-linux "$root/opt/sycophancy"
+          chmod 755 "$root/opt/sycophancy/Sycophancy.sh"
+          printf '#!/bin/sh\nexec /opt/sycophancy/Sycophancy.sh "$@"\n' > "$root/usr/bin/sycophancy"
+          chmod 755 "$root/usr/bin/sycophancy"
+          cp icon.png "$root/usr/share/icons/hicolor/512x512/apps/sycophancy.png"
+          printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Sycophancy' \
+            'Comment=A mystery visual novel' 'Exec=sycophancy' 'Icon=sycophancy' \
+            'Terminal=false' 'Categories=Game;' > "$root/usr/share/applications/sycophancy.desktop"
+          size="$(du -sk "$root" | cut -f1)"
+          printf '%s\n' 'Package: sycophancy' "Version: $V" 'Section: games' 'Priority: optional' \
+            'Architecture: amd64' "Installed-Size: $size" \
+            'Maintainer: Md. Shamsul Arefin <shamsularefin707@users.noreply.github.com>' \
+            'Description: Sycophancy, a mystery visual novel (playtest)' \
+            ' Part 1 playtest build. Saves are kept in ~/.renpy.' > "$root/DEBIAN/control"
+          dpkg-deb --root-owner-group --build "$root" "$RUNNER_TEMP/dist/sycophancy_${V}_amd64.deb"
+          dpkg-deb --info "$RUNNER_TEMP/dist/sycophancy_${V}_amd64.deb"
+
       - name: Build Android
         id: android
         continue-on-error: true
@@ -135,6 +169,8 @@ jobs:
           name: sycophancy-playtest-${{ github.run_number }}
           path: |
             ${{ runner.temp }}/dist/*.zip
+            ${{ runner.temp }}/dist/*.tar.bz2
+            ${{ runner.temp }}/dist/*.deb
             ${{ runner.temp }}/dist/*.apk
           retention-days: 30
 
@@ -147,8 +183,10 @@ jobs:
           N="${{ github.run_number }}"
           files=()
           for f in *.zip; do mv "$f" "Sycophancy-Part1-Windows.zip"; files+=("Sycophancy-Part1-Windows.zip"); done
+          for f in *-linux.tar.bz2; do mv "$f" "Sycophancy-Part1-Linux.tar.bz2"; files+=("Sycophancy-Part1-Linux.tar.bz2"); done
+          for f in *.deb; do mv "$f" "Sycophancy-Part1-Linux.deb"; files+=("Sycophancy-Part1-Linux.deb"); done
           for f in *.apk; do [ -e "$f" ] || continue; mv "$f" "Sycophancy-Part1-Android.apk"; files+=("Sycophancy-Part1-Android.apk"); done
-          note="Build $N from ${GITHUB_SHA::7}. Windows: unzip the whole folder and run Sycophancy.exe. Android: open the .apk on the phone and allow installing from this source."
+          note="Build $N from ${GITHUB_SHA::7}. Windows: unzip the whole folder and run Sycophancy.exe. Linux (Ubuntu, Mint, Debian): install the .deb with 'sudo apt install ./Sycophancy-Part1-Linux.deb' or by double-clicking it, then start Sycophancy from the app menu; on any other distro, extract the .tar.bz2 and run Sycophancy.sh. Android: open the .apk on the phone and allow installing from this source."
           if [ "${{ steps.android.outcome }}" != "success" ]; then note="$note (The Android build failed this time; see the ci-logs release.)"; fi
           gh release delete playtest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create playtest -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
