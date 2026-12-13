@@ -1,55 +1,148 @@
-## Prologue — generated from the script doc by tools/convert.py. Do not edit by hand;
-## fix the script or tools/patches.py and re-run the converter.
+## Prologue — HAND-BUILT. tools/convert.py leaves this file alone.
+## The words are the script doc's (source/pro.md); the staging, sound and
+## camera work are written here. Art and sound are defined in cinematic.rpy,
+## the glitch effect in glitch_shader.rpy.
 
 label prologue:
     call chapter_card("Prologue: The Forest Road")
 
+################################################################################
+## P.1 — The forest road. Bgm, hooves, insects; the carriage; Penny, Mother.
+################################################################################
+
 label pro_1:
-    $ location_card("The northern monster forest, inside the carriage", "Dusk, ten years ago")
-    scene bg carriage_interior_dusk with dissolve
-    $ cue_sfx("wheels on roots, harness bells")
-    $ cue_music("soft, music-box lullaby")
+    window hide
+    scene black
+    $ speaking = None
+    show screen cinema
+    play music pro_forest_bgm fadein 4.0
+    play hooves pro_hooves fadein 3.0
+    play insects pro_insects fadein 6.0
+
+    ## Establishing shot: the empty road, then the carriage fades into it.
+    show bg pro_forest_road at cam_establish
+    with longdissolve
+    $ location_card("The northern monster forest", "Dusk, ten years ago")
+    pause 4.0
+    show bg pro_forest_carriage at cam_drift
+    with Dissolve(5.0)
+    pause 1.5
+    window show
+
     "The carriage rocks over roots as thick as a man's arm. Every jolt rattles the lantern on its hook, and every rattle throws the shadows around like loose coats."
     "For a six-year-old, counting trees is a fine sport."
+
+    show tristan silhouette at cine_pos(0.15, 0.56), focus("tristan")
+    show penny smug at cine_pos(0.47, 0.56), focus("penny"), breathe
+    with dissolve
     pe "Thirty-one. Thirty-two. Brother, you skipped one."
     tr "I did not."
+    show penny pouting
     pe "You did. The crooked one. It had a face."
     tr "Trees don't have faces, Penny."
+    show penny smiling
     pe "That one did. It was smiling."
+    show penny neutral
     "Penelope is five. Her hair is the colour of frost on a window, grey-white, and it falls into her eyes no matter how many ribbons Mother ties in it. People in the villages stare at her hair. Mother says to let them stare, because staring is free and manners are not."
+
+    show mother motherly at cine_pos(0.83, 0.56), focus("mother")
+    with dissolve
     "Mother sits across from us with a book she hasn't turned a page of in an hour."
     mo "Both of you, lower your voices. Your uncle's men are listening for things that aren't trees."
+    show penny smug
     pe "Like the crooked one."
+    show mother genuine
     mo "{i}(a tired smile){/i} Like the crooked one."
+
+    show penny neutral
     "I press my face to the window. Outside, a rider in grey steel keeps pace with the carriage. Uncle Felix, Father's knight commander. He isn't really my uncle. He's better than an uncle. He taught me how to hold a wooden sword without dropping it on my foot."
+    play sound pro_window_knock
     "He sees my face on the glass and knocks twice on the frame with his gauntlet."
     fx "{i}(through the glass){/i} Eyes front, little lord. Count the trees for me."
     tr "Penny says one has a face."
+    show penny smug
     fx "Then tell Penny to count that one twice. Two more nights, and we're out of this forest. Your father will have a fire waiting at the manor."
+    show penny neutral
+    show mother motherly
     tr "Father isn't coming?"
     fx "Your father is holding the border fort, so that nobody else's father has to. You'll see him at home."
     "He rides ahead. The lantern rattles. Penelope leans against my shoulder, warm and heavy, and in less than a minute she is asleep, still murmuring numbers."
     pe "{i}(sleepily){/i} Thirty-three..."
 
+    window hide
+    hide penny
+    hide mother
+    hide tristan
+    with slowdissolve
+    pause 1.0
+
+################################################################################
+## P.2 — The quiet, the attack, the monster, Penny taken.
+################################################################################
+
 label pro_2:
+    ## The music and the loops all stop. Only the quiet is left.
+    stop music fadeout 3.0
+    stop hooves fadeout 3.0
+    stop insects fadeout 3.0
+    $ speaking = None
+    show bg pro_forest_carriage at cam_dread
+    with slowdissolve
     $ location_card("The northern monster forest", "Night")
-    scene bg forest_road_night with dissolve
-    $ cue_music("stops")
-    $ cue_sfx("silence. Then one bird, very far away. Then nothing.")
+    pause 2.0
+    window show
+
     "I notice the quiet first."
     "The forest has been noisy for two days. Insects, owls, the creak of branches. Now there is nothing at all, as if the whole wood is holding its breath."
     mo "Felix?"
     "No answer. Then the horses scream."
-    $ cue_sfx("horses screaming, the carriage lurching to a stop")
-    with vpunch
+
+    window hide
+    play sound pro_horse_screech
+    with side_shake
+    with heavy_shake
+    pause 0.8
+    window show
     "The carriage tips, slams back down. The lantern swings and goes out. Outside, men are shouting, Felix's voice above all of them."
     fx "Form up on the carriage! On the carriage! Shields!"
-    $ cue_sfx("steel on something that is not steel")
+
+    ## The roar, then the hit. On the hit, the screen goes blank.
+    window hide
+    play sfx2 pro_monster_roar
+    with side_shake
+    pause 1.6
+    play sound pro_carriage_hit
+    scene black
+    with heavy_shake
+    pause 0.8
+    window show
+
     "Something hits the side of the carriage so hard the wood splits beside my head. Mother grabs both of us and pulls us to the floor."
     mo "Stay down. Stay down, both of you, whatever you hear."
     "The door tears away. Not opened. Torn, hinges and all, and thrown into the dark."
+
+    ## The monster, from afar. Background out of focus.
+    window hide
+    show bg pro_forest_road at cam_blur_far
+    show moon_glow at glow_far
+    show monster at monster_far
+    with Dissolve(1.5)
+    pause 1.5
+    window show
     "Something stands in the gap."
+
+    ## The monster, close. Blood across the lens.
+    window hide
+    play sfx2 pro_monster_roar
+    scene bg pro_forest_road at cam_blur_close
+    show moon_glow at glow_close
+    show monster at monster_close
+    show blood_spray at blood_burst(1.6, 0.8)
+    with heavy_shake
+    pause 1.2
+    window show
     "It is too tall to fit in the doorway, so it bends. It is too quiet. Everything else in the world is screaming, and this thing makes no sound at all. It's nothing from Felix's bestiary. Its skin is grey and ridged, like bark, and it has too many limbs, all bending in the wrong places. When it moves, it makes a small sound, like a lock clicking shut."
+
     menu:
         "Shield Penelope with your body":
             $ c_prologue_1 = 1
@@ -58,18 +151,51 @@ label pro_2:
             $ c_prologue_1 = 2
             $ fear += 1
             $ selfishness += 1
+
     "It reaches in. Whatever I meant to do, my body is already in its way."
-    $ cue_sfx("tearing cloth")
+
+    ## The claw.
+    window hide
+    play sound pro_carriage_hit
+    show claw_scratch at blood_burst(0.6, 1.0) zorder 30
+    show blood_slash at blood_burst(1.8, 0.95) zorder 31
     with redflash
+    show blood_splat at blood_stay(0.75) zorder 29
+    with heavy_shake
+    pause 0.6
+    window show
     "Pain. Hot and wide, across my shoulder and down my back, like someone poured fire into me. I hit the far wall of the carriage. I can't breathe. I can't find the floor."
     "The thing doesn't even look at me. It looks past me, the way a man looks past a fly."
     "It looks at Penelope."
+
+    ## Penny taken. First the shaded drawing, then the flat one, while
+    ## Tristan's sight goes.
+    window hide
+    scene bg pro_forest_road at cam_blur_close
+    show penny taken_shaded at taken_pos
+    show blood_splat at blood_stay(0.45) zorder 29
+    with dissolve
+    camera at vision_blur(0, 2, 0.0, 0.05)
+    window show
     pe "Brother?"
+    camera at vision_blur(2, 4, 0.05, 0.12)
     "It lifts her the way Mother lifts a teacup. Gently. As if it knows exactly what it came for, and exactly how much it's allowed to break."
+    show penny taken_flat
+    with Dissolve(0.8)
+    camera at vision_blur(4, 7, 0.12, 0.22)
     mo "NO! Penelope! PENELOPE!"
+    camera at vision_blur(7, 11, 0.22, 0.35)
     tr "Penny..."
+    camera at vision_blur(11, 18, 0.35, 0.55)
     "My hand is reaching. My hand is always reaching, in every version of this memory. It never reaches far enough."
-    $ cue_sfx("a horn, close")
+
+    window hide
+    scene black
+    with Dissolve(2.0)
+    camera
+    pause 1.0
+    window show
+
     fx "Get away from them!"
     "Uncle Felix comes through the broken door with his sword already moving. Something black sprays across the seats. The thing makes its first sound, a click, like a lock, and then it is gone into the trees, and so is my sister."
     "Felix drops to his knees beside me and presses both hands against my shoulder."
@@ -78,32 +204,82 @@ label pro_2:
     th "It was right there. I was right there. It hit me like I was in the way, and then it took her."
     th "Why her and not me?"
 
+################################################################################
+## P.3 — The nightmare. Slowed lullaby, glitch on everything.
+################################################################################
+
 label pro_3:
+    window hide
+    $ speaking = None
+    scene black
+    play music pro_lullaby_slowed fadein 3.0
+    show bg pro_forest_nightmare at cam_nightmare, glitch("subtle", "ghost", "thin")
+    with longdissolve
     $ location_card("The northern monster forest", "Night (the nightmare)")
-    scene bg forest_road_night at desaturate with dissolve
-    $ cue_music("the music-box lullaby, slowed and out of tune")
+    pause 1.5
+    window show
+
     th "This part? Did this happen? What happened again?"
     "The forest is silent again. Felix is gone. Mother is gone. The carriage is gone. There is only the road, and me, six years old and bleeding, and the trees."
     "Something is walking out of the woods."
     "Small footsteps. Bare feet on cold earth."
+
+    ## Penny, whole and ordinary, standing in the trees.
+    show nightmare_penny full at dream_far, glitch("subtle", "classic", "thick")
+    with Dissolve(2.0)
     pe "Thirty-four. Thirty-five."
     "She steps into the moonlight. Her nightdress is torn. Her grey-white hair hangs over her face, wet and dark at the ends."
     "She lifts her head."
-    show cg penelope_nightmare with dissolve
+
+    ## The forest blurs away; her eyes are bleeding and she is smiling.
+    window hide
+    show bg pro_forest_nightmare at cam_nightmare_blur, glitch("normal", "ghost", "thin")
+    show nightmare_penny bleed_smile at dream_mid, glitch_hit("extreme", "classic", "huge", duration=0.5)
+    with Dissolve(0.35)
+    pause 0.6
+    show nightmare_penny bleed_smile at dream_hold, glitch("normal", "classic", "thick")
+    window show
     "Blood is running from her eyes. Not tears. Blood. It runs down her cheeks in two thin lines and drips from her chin, and she doesn't wipe it away. She doesn't seem to notice it at all."
     pe "Brother. You skipped one."
     tr "Penny, I'm sorry, I'm so sorry, I tried, I..."
+
+    ## The smile goes.
+    show nightmare_penny bleed_angry at dream_hold, glitch("intense", "classic", "thin")
+    with Dissolve(0.25)
     pe "It should have been you, not me."
+    show nightmare_penny bleed_angry at dream_near, glitch("intense", "classic", "thin")
     "She walks closer. Every step, the blood runs faster."
     pe "It was right there. It hit you. Why didn't it take you?"
     pe "Why didn't you make it take you?"
     pe "Why didn't you save me?"
+
+    ## She reaches for him.
+    show nightmare_penny bleed_reach at dream_face, glitch("extreme", "classic", "thick")
+    with Dissolve(0.3)
     "She is close enough to touch now. Her small cold hands close on my face."
     pe "Count me, brother. Count me twice."
-    $ cue_sfx("a scream. It's mine.")
-    scene bg black with dissolve
+
+    ## The scream, and the cut.
+    window hide
+    show nightmare_penny bleed_reach at dream_face_hold, glitch("crashed", "classic", "huge")
+    show bg pro_forest_nightmare at cam_nightmare_held, glitch("crashed", "classic", "huge")
+    with Dissolve(0.1)
+    pause 0.5
+    stop music
+    scene black
+    pause 1.2
+    window show
+    th "A scream. It's mine."
+    window hide
+    hide screen cinema
+    with dissolve
+
+################################################################################
+## P.4 — Gullielmo Manor, ten years later. (Unchanged.)
+################################################################################
 
 label pro_4:
+    $ speaking = None
     $ location_card("Gullielmo Manor, Tristan's bedroom", "Before dawn, ten years later")
     scene bg manor_bedroom_night with dissolve
     $ cue_music("none. Wind against the shutters.")
@@ -149,5 +325,5 @@ label pro_4:
     "Outside, the sky is starting to grey. In a season, I'm supposed to sit the entrance exam for Hollustia Academy."
     "I would rather sit in the forest again."
     scene bg black with dissolve
-    call title_card("SYCOPHANCY")
+    call title_card("PSYCOFANCY")
     jump chapter1

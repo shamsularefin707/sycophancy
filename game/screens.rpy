@@ -1,4 +1,4 @@
-## Sycophancy UI. Hand-written so it needs no generated GUI images:
+## Psycofancy UI. Hand-written so it needs no generated GUI images:
 ## everything is drawn from solid colours and the two fonts in game/fonts.
 
 init offset = -2
@@ -170,7 +170,7 @@ screen main_menu():
         xpos 90
         ypos 120
         spacing 4
-        text "SYCOPHANCY" font F_TITLE size 78 color C_TEXT
+        text "PSYCOFANCY" font F_TITLE size 78 color C_TEXT
         text _("Part One · The Academy") font "fonts/Spectral-Italic.ttf" size 28 color C_DIM
         text _("“Let our Kingdom be Everlasting. Let our Love for her be Immortal.”") font "fonts/Spectral-Italic.ttf" size 20 color "#6d5a74" ypos 16
 

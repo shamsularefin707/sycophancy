@@ -5,16 +5,19 @@ name: Build playtest
 # and publishes them on the "playtest" release:
 # https://github.com/shamsularefin707/sycophancy/releases/tag/playtest
 
+# Pushing a tag like v0.2.0 also publishes a versioned release with the same files.
+
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: build
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -84,8 +87,10 @@ jobs:
         run: |
           set -euo pipefail
           N="${{ github.run_number }}"
-          jq --argjson n "$N" --arg v "0.1.$N" '.numeric_version = $n | .version = $v' android.json > android.tmp && mv android.tmp android.json
-          sed -i -E "s/^define config.version = \".*\"/define config.version = \"0.1.$N\"/" game/options.rpy
+          V="0.1.$N"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then V="${GITHUB_REF_NAME#v}"; fi
+          jq --argjson n "$N" --arg v "$V" '.numeric_version = $n | .version = $v' android.json > android.tmp && mv android.tmp android.json
+          sed -i -E "s/^define config.version = \".*\"/define config.version = \"$V\"/" game/options.rpy
           grep 'config.version' game/options.rpy
 
       - name: Android signing key
@@ -98,7 +103,7 @@ jobs:
             echo "Using the keystore from the ANDROID_KEYSTORE_B64 secret."
           else
             keytool -genkey -keystore android.keystore -alias android -keyalg RSA -keysize 2048 \
-              -keypass android -storepass android -dname "CN=Sycophancy playtest" -validity 20000
+              -keypass android -storepass android -dname "CN=Psycofancy playtest" -validity 20000
             echo "::warning::No ANDROID_KEYSTORE_B64 secret: a fresh key was generated, so installing this APK over an older one needs an uninstall first."
           fi
           cp android.keystore bundle.keystore
@@ -132,22 +137,22 @@ jobs:
           rm -rf "$root"
           mkdir -p "$root/DEBIAN" "$root/opt" "$root/usr/bin" "$root/usr/share/applications" "$root/usr/share/icons/hicolor/512x512/apps"
           tar xjf "$tarball" -C "$root/opt"
-          mv "$root"/opt/*-linux "$root/opt/sycophancy"
-          chmod 755 "$root/opt/sycophancy/Sycophancy.sh"
-          printf '#!/bin/sh\nexec /opt/sycophancy/Sycophancy.sh "$@"\n' > "$root/usr/bin/sycophancy"
-          chmod 755 "$root/usr/bin/sycophancy"
-          cp icon.png "$root/usr/share/icons/hicolor/512x512/apps/sycophancy.png"
-          printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Sycophancy' \
-            'Comment=A mystery visual novel' 'Exec=sycophancy' 'Icon=sycophancy' \
-            'Terminal=false' 'Categories=Game;' > "$root/usr/share/applications/sycophancy.desktop"
+          mv "$root"/opt/*-linux "$root/opt/psycofancy"
+          chmod 755 "$root/opt/psycofancy/Psycofancy.sh"
+          printf '#!/bin/sh\nexec /opt/psycofancy/Psycofancy.sh "$@"\n' > "$root/usr/bin/psycofancy"
+          chmod 755 "$root/usr/bin/psycofancy"
+          cp icon.png "$root/usr/share/icons/hicolor/512x512/apps/psycofancy.png"
+          printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Psycofancy' \
+            'Comment=A mystery visual novel' 'Exec=psycofancy' 'Icon=psycofancy' \
+            'Terminal=false' 'Categories=Game;' > "$root/usr/share/applications/psycofancy.desktop"
           size="$(du -sk "$root" | cut -f1)"
-          printf '%s\n' 'Package: sycophancy' "Version: $V" 'Section: games' 'Priority: optional' \
+          printf '%s\n' 'Package: psycofancy' "Version: $V" 'Section: games' 'Priority: optional' \
             'Architecture: amd64' "Installed-Size: $size" \
             'Maintainer: Md. Shamsul Arefin <shamsularefin707@users.noreply.github.com>' \
-            'Description: Sycophancy, a mystery visual novel (playtest)' \
+            'Description: Psycofancy, a mystery visual novel (playtest)' \
             ' Part 1 playtest build. Saves are kept in ~/.renpy.' > "$root/DEBIAN/control"
-          dpkg-deb --root-owner-group --build "$root" "$RUNNER_TEMP/dist/sycophancy_${V}_amd64.deb"
-          dpkg-deb --info "$RUNNER_TEMP/dist/sycophancy_${V}_amd64.deb"
+          dpkg-deb --root-owner-group --build "$root" "$RUNNER_TEMP/dist/psycofancy_${V}_amd64.deb"
+          dpkg-deb --info "$RUNNER_TEMP/dist/psycofancy_${V}_amd64.deb"
 
       - name: Build Android
         id: android
@@ -165,7 +170,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: sycophancy-playtest-${{ github.run_number }}
+          name: psycofancy-playtest-${{ github.run_number }}
           path: |
             ${{ runner.temp }}/dist/*.zip
             ${{ runner.temp }}/dist/*.tar.bz2
@@ -181,15 +186,39 @@ jobs:
           cd "$RUNNER_TEMP/dist"
           N="${{ github.run_number }}"
           files=()
-          for f in *.zip; do mv "$f" "Sycophancy-Part1-Windows.zip"; files+=("Sycophancy-Part1-Windows.zip"); done
-          for f in *-linux.tar.bz2; do mv "$f" "Sycophancy-Part1-Linux.tar.bz2"; files+=("Sycophancy-Part1-Linux.tar.bz2"); done
-          for f in *.deb; do mv "$f" "Sycophancy-Part1-Linux.deb"; files+=("Sycophancy-Part1-Linux.deb"); done
-          for f in *.apk; do [ -e "$f" ] || continue; mv "$f" "Sycophancy-Part1-Android.apk"; files+=("Sycophancy-Part1-Android.apk"); done
-          note="Build $N from ${GITHUB_SHA::7}. Windows: unzip the whole folder and run Sycophancy.exe. Linux (Ubuntu, Mint, Debian): install the .deb with 'sudo apt install ./Sycophancy-Part1-Linux.deb' or by double-clicking it, then start Sycophancy from the app menu; on any other distro, extract the .tar.bz2 and run Sycophancy.sh. Android: open the .apk on the phone and allow installing from this source."
+          for f in *.zip; do mv "$f" "Psycofancy-Part1-Windows.zip"; files+=("Psycofancy-Part1-Windows.zip"); done
+          for f in *-linux.tar.bz2; do mv "$f" "Psycofancy-Part1-Linux.tar.bz2"; files+=("Psycofancy-Part1-Linux.tar.bz2"); done
+          for f in *.deb; do mv "$f" "Psycofancy-Part1-Linux.deb"; files+=("Psycofancy-Part1-Linux.deb"); done
+          for f in *.apk; do [ -e "$f" ] || continue; mv "$f" "Psycofancy-Part1-Android.apk"; files+=("Psycofancy-Part1-Android.apk"); done
+          note="Build $N from ${GITHUB_SHA::7}. Windows: unzip the whole folder and run Psycofancy.exe. Linux (Ubuntu, Mint, Debian): install the .deb with 'sudo apt install ./Psycofancy-Part1-Linux.deb' or by double-clicking it, then start Psycofancy from the app menu; on any other distro, extract the .tar.bz2 and run Psycofancy.sh. Android: open the .apk on the phone and allow installing from this source."
           if [ "${{ steps.android.outcome }}" != "success" ]; then note="$note (The Android build failed this time; see the ci-logs release.)"; fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            T="$GITHUB_REF_NAME"
+            body="$(git log -1 --format=%B "$GITHUB_SHA" 2>/dev/null || true)"
+            gh release delete "$T" --yes -R "$GITHUB_REPOSITORY" || true
+            gh release create "$T" -R "$GITHUB_REPOSITORY" --verify-tag --latest \
+              --title "Psycofancy Part 1 $T" --notes "$body
+
+          $note" "${files[@]}"
+            exit 0
+          fi
           gh release delete playtest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create playtest -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
             --title "Part 1 playtest (build $N)" --notes "$note" "${files[@]}"
+
+      - name: Prologue preview shots
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          set -eo pipefail
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri >/dev/null 2>&1 || true
+          cp tools/prologue_shots.rpy game/
+          mkdir -p "$RUNNER_TEMP/shots"
+          SYC_PROSHOTS="$RUNNER_TEMP/shots" SDL_AUDIODRIVER=dummy timeout 600 \
+            xvfb-run -a -s "-screen 0 1280x720x24" "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" 2>&1 | tail -40 || true
+          rm -f game/prologue_shots.rpy game/prologue_shots.rpyc
+          ls "$RUNNER_TEMP/shots" | head
+          cd "$RUNNER_TEMP/shots" && zip -q "$RUNNER_TEMP/logs/prologue-shots.zip" *.png
 
       - name: Publish build logs
         if: always()
@@ -200,4 +229,4 @@ jobs:
           for f in *.txt; do tail -c 900000 "$f" > "tail-$f"; done
           gh release delete ci-logs --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create ci-logs -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
-            --title "CI logs (build ${{ github.run_number }})" --notes "Logs from the latest build, for debugging." tail-*.txt
+            --title "CI logs (build ${{ github.run_number }})" --notes "Logs from the latest build, for debugging." tail-*.txt $(ls prologue-shots.zip 2>/dev/null)

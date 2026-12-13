@@ -1,19 +1,23 @@
-## Sycophancy — project options.
+## Psycofancy — project options.
 
-define config.name = _("Sycophancy")
+define config.name = _("Psycofancy")
 define gui.show_name = True
 define config.version = "0.1.0"
 
 define gui.about = _p("""
-Sycophancy — Part One: The Academy.
+Psycofancy — Part One: The Academy.
 
 Story and art direction by Md. Shamsul Arefin.
-This is a playtest build: the backgrounds, CGs and music are placeholders.
+This is a playtest build: the Prologue has its final art and sound; the
+chapters after it still use placeholder backgrounds, CGs and music.
 
 Fonts: Cinzel and Spectral, under the SIL Open Font License.
+Prologue music: Skye Ash (SKYETUNES 2015).
+"Bloodsplatter FX Pack" © 2020 Mia Rosado (BlueRoseSonata), CC-BY 4.0.
+Dynamic Glitch & RGB Split Shader by GRIMUMU.
 """)
 
-define build.name = "Sycophancy"
+define build.name = "Psycofancy"
 
 define config.has_sound = True
 define config.has_music = True

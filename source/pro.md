@@ -240,4 +240,4 @@ Outside, the sky is starting to grey. In a season, I'm supposed to sit the entra
 
 I would rather sit in the forest again.
 
-[BG: black] [Title card: SYCOPHANCY]
+[BG: black] [Title card: PSYCOFANCY]
