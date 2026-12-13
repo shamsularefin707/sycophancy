@@ -1,10 +1,10 @@
 # Prologue: The Forest Road
 
-### P.1 · The northern monster forest, inside the carriage · Dusk, ten years ago
+### P.1 · The northern monster forest, on the road · Dusk, ten years ago
 
-[BG: carriage_interior_dusk] [SFX: wheels on roots, harness bells] [MUSIC: soft, music-box lullaby]
+[BG: forest_road_carriage] [MUSIC: soft, music-box lullaby] [SFX: hooves on the road; insects, very quiet]
 
-The carriage rocks over roots as thick as a man's arm. Every jolt rattles the lantern on its hook, and every rattle throws the shadows around like loose coats.
+The road through the forest is barely wider than the carriage. Roots as thick as a man's arm cross it, and every jolt rocks us on our seats. The trees lean in on both sides, black against the last of the light.
 
 For a six-year-old, counting trees is a fine sport.
 
@@ -20,13 +20,13 @@ For a six-year-old, counting trees is a fine sport.
 
 Penelope is five. Her hair is the colour of frost on a window, grey-white, and it falls into her eyes no matter how many ribbons Mother ties in it. People in the villages stare at her hair. Mother says to let them stare, because staring is free and manners are not.
 
-Mother sits across from us with a book she hasn't turned a page of in an hour.
+Mother sits across from us, watching the trees slide past the window.
 
 **Mother:** Both of you, lower your voices. Your uncle's men are listening for things that aren't trees.
 
 **Penelope:** Like the crooked one.
 
-**Mother:** (a tired smile) Like the crooked one.
+**Mother:** (turning to look at her, with a tired smile) Like the crooked one.
 
 I press my face to the window. Outside, a rider in grey steel keeps pace with the carriage. Uncle Felix, Father's knight commander. He isn't really my uncle. He's better than an uncle. He taught me how to hold a wooden sword without dropping it on my foot.
 
@@ -42,13 +42,13 @@ He sees my face on the glass and knocks twice on the frame with his gauntlet.
 
 **Felix:** Your father is holding the border fort, so that nobody else's father has to. You'll see him at home.
 
-He rides ahead. The lantern rattles. Penelope leans against my shoulder, warm and heavy, and in less than a minute she is asleep, still murmuring numbers.
+He rides ahead. The wheels rattle on. Penelope leans against my shoulder, warm and heavy, and in less than a minute she is asleep, still murmuring numbers.
 
 **Penelope:** (sleepily) Thirty-three...
 
 ### P.2 · The northern monster forest · Night
 
-[BG: forest_road_night] [MUSIC: stops] [SFX: silence. Then one bird, very far away. Then nothing.]
+[BG: forest_road_night] [MUSIC: stops] [SFX: the hooves and insects stop. Silence.]
 
 I notice the quiet first.
 
@@ -60,11 +60,11 @@ No answer. Then the horses scream.
 
 [SFX: horses screaming, the carriage lurching to a stop] [CG: screen shake]
 
-The carriage tips, slams back down. The lantern swings and goes out. Outside, men are shouting, Felix's voice above all of them.
+The carriage tips, slams back down. The lamp in the window gutters and goes out. Outside, men are shouting, Felix's voice above all of them.
 
 **Felix:** Form up on the carriage! On the carriage! Shields!
 
-[SFX: steel on something that is not steel]
+[SFX: a howl from the trees, then the carriage is hit]
 
 Something hits the side of the carriage so hard the wood splits beside my head. Mother grabs both of us and pulls us to the floor.
 
@@ -72,9 +72,9 @@ Something hits the side of the carriage so hard the wood splits beside my head. 
 
 The door tears away. Not opened. Torn, hinges and all, and thrown into the dark.
 
-Something stands in the gap.
+Through the gap, far down the road, something stands between the trees.
 
-It is too tall to fit in the doorway, so it bends. It is too quiet. Everything else in the world is screaming, and this thing makes no sound at all. It's nothing from Felix's bestiary. Its skin is grey and ridged, like bark, and it has too many limbs, all bending in the wrong places. When it moves, it makes a small sound, like a lock clicking shut.
+Then it is at the door. I never see it cross the road. It is too tall to fit in the doorway, so it bends, and it throws back its head and howls. The sound goes through the wood and through my teeth. It's nothing from Felix's bestiary. Against the moonlight it is only a shape, ridged like bark, with too many limbs, all bending in the wrong places.
 
 **CHOICE**
 
@@ -99,13 +99,13 @@ It lifts her the way Mother lifts a teacup. Gently. As if it knows exactly what 
 
 **Tristan:** Penny...
 
-My hand is reaching. My hand is always reaching, in every version of this memory. It never reaches far enough.
+The world goes soft at the edges. My hand is reaching. My hand is always reaching, in every version of this memory. It never reaches far enough.
 
 [SFX: a horn, close]
 
 **Felix:** Get away from them!
 
-Uncle Felix comes through the broken door with his sword already moving. Something black sprays across the seats. The thing makes its first sound, a click, like a lock, and then it is gone into the trees, and so is my sister.
+Uncle Felix comes through the broken door with his sword already moving. Something black sprays across the seats. The thing howls again, and then it is gone into the trees, and so is my sister.
 
 Felix drops to his knees beside me and presses both hands against my shoulder.
 
@@ -127,17 +127,18 @@ The forest is silent again. Felix is gone. Mother is gone. The carriage is gone.
 
 Something is walking out of the woods.
 
-Small footsteps. Bare feet on cold earth.
+Small footsteps. Little shoes on cold earth.
 
 **Penelope:** Thirty-four. Thirty-five.
 
-She steps into the moonlight. Her nightdress is torn. Her grey-white hair hangs over her face, wet and dark at the ends.
+She steps into the moonlight, and she looks exactly as she did when it took her. The same red dress. The same ribbon in her grey-white hair. Not a scratch on her. Not a speck of mud on her shoes.
 
 She lifts her head.
 
-[CG: penelope_nightmare]
 
-Blood is running from her eyes. Not tears. Blood. It runs down her cheeks in two thin lines and drips from her chin, and she doesn't wipe it away. She doesn't seem to notice it at all.
+She smiles at me. Then the blood starts.
+
+It runs from her eyes. Not tears. Blood. It runs down her cheeks in two thin lines and drips from her chin, and she doesn't wipe it away. She doesn't seem to notice it at all.
 
 **Penelope:** Brother. You skipped one.
 
@@ -145,7 +146,7 @@ Blood is running from her eyes. Not tears. Blood. It runs down her cheeks in two
 
 **Penelope:** It should have been you, not me.
 
-She walks closer. Every step, the blood runs faster.
+The smile is gone. She walks closer. Every step, the blood runs faster.
 
 **Penelope:** It was right there. It hit you. Why didn't it take you?
 
@@ -153,7 +154,7 @@ She walks closer. Every step, the blood runs faster.
 
 **Penelope:** Why didn't you save me?
 
-She is close enough to touch now. Her small cold hands close on my face.
+She is close enough to touch now. She reaches for me with both hands, small and cold, and they close on my face.
 
 **Penelope:** Count me, brother. Count me twice.
 

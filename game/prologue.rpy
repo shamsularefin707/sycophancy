@@ -29,11 +29,12 @@ label pro_1:
     pause 1.5
     window show
 
-    "The carriage rocks over roots as thick as a man's arm. Every jolt rattles the lantern on its hook, and every rattle throws the shadows around like loose coats."
+    "The road through the forest is barely wider than the carriage. Roots as thick as a man's arm cross it, and every jolt rocks us on our seats. The trees lean in on both sides, black against the last of the light."
     "For a six-year-old, counting trees is a fine sport."
 
-    show tristan silhouette at cine_pos(0.16, 0.52), focus("tristan")
-    show penny smug at cine_pos(0.46, 0.52), focus("penny"), breathe
+    ## Two on screen at a time: Tristan and Penny first.
+    show tristan silhouette at cine_pos(0.27, 0.56), focus("tristan")
+    show penny smug at cine_pos(0.72, 0.56), focus("penny"), breathe
     with dissolve
     pe "Thirty-one. Thirty-two. Brother, you skipped one."
     tr "I did not."
@@ -45,14 +46,21 @@ label pro_1:
     show penny neutral
     "Penelope is five. Her hair is the colour of frost on a window, grey-white, and it falls into her eyes no matter how many ribbons Mother ties in it. People in the villages stare at her hair. Mother says to let them stare, because staring is free and manners are not."
 
-    show mother motherly at cine_pos(0.8, 0.52), focus("mother")
-    with dissolve
-    "Mother sits across from us with a book she hasn't turned a page of in an hour."
+    ## Mother comes in: Tristan steps out, Penny on the left, Mother on the
+    ## right, looking out of the window.
+    hide tristan
+    hide penny
+    show penny neutral at cine_pos(0.27, 0.56), focus("penny"), breathe
+    show mother motherly at cine_pos(0.74, 0.56), focus("mother")
+    with Dissolve(0.8)
+    "Mother sits across from us, watching the trees slide past the window."
     mo "Both of you, lower your voices. Your uncle's men are listening for things that aren't trees."
     show penny smug
     pe "Like the crooked one."
-    show mother genuine
-    mo "{i}(a tired smile){/i} Like the crooked one."
+    ## Mother turns to Penny (mirrored sprite, facing her).
+    show mother genuine_turned
+    with Dissolve(0.5)
+    mo "{i}(turning to look at her, with a tired smile){/i} Like the crooked one."
 
     show penny neutral
     "I press my face to the window. Outside, a rider in grey steel keeps pace with the carriage. Uncle Felix, Father's knight commander. He isn't really my uncle. He's better than an uncle. He taught me how to hold a wooden sword without dropping it on my foot."
@@ -63,10 +71,10 @@ label pro_1:
     show penny smug
     fx "Then tell Penny to count that one twice. Two more nights, and we're out of this forest. Your father will have a fire waiting at the manor."
     show penny neutral
-    show mother motherly
+    show mother motherly_turned
     tr "Father isn't coming?"
     fx "Your father is holding the border fort, so that nobody else's father has to. You'll see him at home."
-    "He rides ahead. The lantern rattles. Penelope leans against my shoulder, warm and heavy, and in less than a minute she is asleep, still murmuring numbers."
+    "He rides ahead. The wheels rattle on. Penelope leans against my shoulder, warm and heavy, and in less than a minute she is asleep, still murmuring numbers."
     pe "{i}(sleepily){/i} Thirty-three..."
 
     window hide
@@ -103,7 +111,7 @@ label pro_2:
     with heavy_shake
     pause 0.8
     window show
-    "The carriage tips, slams back down. The lantern swings and goes out. Outside, men are shouting, Felix's voice above all of them."
+    "The carriage tips, slams back down. The lamp in the window gutters and goes out. Outside, men are shouting, Felix's voice above all of them."
     fx "Form up on the carriage! On the carriage! Shields!"
 
     ## The roar, then the hit. On the hit, the screen goes blank.
@@ -129,7 +137,7 @@ label pro_2:
     with Dissolve(1.5)
     pause 1.5
     window show
-    "Something stands in the gap."
+    "Through the gap, far down the road, something stands between the trees."
 
     ## The monster, close. Blood across the lens.
     window hide
@@ -141,7 +149,7 @@ label pro_2:
     with heavy_shake
     pause 1.2
     window show
-    "It is too tall to fit in the doorway, so it bends. It is too quiet. Everything else in the world is screaming, and this thing makes no sound at all. It's nothing from Felix's bestiary. Its skin is grey and ridged, like bark, and it has too many limbs, all bending in the wrong places. When it moves, it makes a small sound, like a lock clicking shut."
+    "Then it is at the door. I never see it cross the road. It is too tall to fit in the doorway, so it bends, and it throws back its head and howls. The sound goes through the wood and through my teeth. It's nothing from Felix's bestiary. Against the moonlight it is only a shape, ridged like bark, with too many limbs, all bending in the wrong places."
 
     menu:
         "Shield Penelope with your body":
@@ -187,7 +195,7 @@ label pro_2:
     camera at vision_blur(7, 11, 0.22, 0.35)
     tr "Penny..."
     camera at vision_blur(11, 18, 0.35, 0.55)
-    "My hand is reaching. My hand is always reaching, in every version of this memory. It never reaches far enough."
+    "The world goes soft at the edges. My hand is reaching. My hand is always reaching, in every version of this memory. It never reaches far enough."
 
     window hide
     scene black
@@ -197,7 +205,8 @@ label pro_2:
     window show
 
     fx "Get away from them!"
-    "Uncle Felix comes through the broken door with his sword already moving. Something black sprays across the seats. The thing makes its first sound, a click, like a lock, and then it is gone into the trees, and so is my sister."
+    play sfx2 pro_monster_roar
+    "Uncle Felix comes through the broken door with his sword already moving. Something black sprays across the seats. The thing howls again, and then it is gone into the trees, and so is my sister."
     "Felix drops to his knees beside me and presses both hands against my shoulder."
     fx "Stay with me, little lord. Look at me. Look at my face. You're going to live, do you hear me? You're going to live."
     th "Why? Why did it leave me?"
@@ -222,14 +231,15 @@ label pro_3:
     th "This part? Did this happen? What happened again?"
     "The forest is silent again. Felix is gone. Mother is gone. The carriage is gone. There is only the road, and me, six years old and bleeding, and the trees."
     "Something is walking out of the woods."
-    "Small footsteps. Bare feet on cold earth."
+    "Small footsteps. Little shoes on cold earth."
 
     ## Penny, whole and ordinary, standing in the trees.
     show nightmare_penny full at dream_far, glitch("subtle", "classic", "thick")
     with Dissolve(2.0)
     pe "Thirty-four. Thirty-five."
-    "She steps into the moonlight. Her nightdress is torn. Her grey-white hair hangs over her face, wet and dark at the ends."
+    "She steps into the moonlight, and she looks exactly as she did when it took her. The same red dress. The same ribbon in her grey-white hair. Not a scratch on her. Not a speck of mud on her shoes."
     "She lifts her head."
+    "She smiles at me. Then the blood starts."
 
     ## The forest blurs away; her eyes are bleeding and she is smiling.
     window hide
@@ -239,16 +249,17 @@ label pro_3:
     pause 0.6
     show nightmare_penny bleed_smile at dream_hold, glitch("normal", "classic", "thick")
     window show
-    "Blood is running from her eyes. Not tears. Blood. It runs down her cheeks in two thin lines and drips from her chin, and she doesn't wipe it away. She doesn't seem to notice it at all."
+    "It runs from her eyes. Not tears. Blood. It runs down her cheeks in two thin lines and drips from her chin, and she doesn't wipe it away. She doesn't seem to notice it at all."
     pe "Brother. You skipped one."
     tr "Penny, I'm sorry, I'm so sorry, I tried, I..."
 
-    ## The smile goes.
+    pe "It should have been you, not me."
+
+    ## The smile goes; she comes closer.
     show nightmare_penny bleed_angry at dream_hold, glitch("normal", "classic", "thin")
     with Dissolve(0.25)
-    pe "It should have been you, not me."
     show nightmare_penny bleed_angry at dream_near, glitch("normal", "classic", "thick")
-    "She walks closer. Every step, the blood runs faster."
+    "The smile is gone. She walks closer. Every step, the blood runs faster."
     pe "It was right there. It hit you. Why didn't it take you?"
     pe "Why didn't you make it take you?"
     pe "Why didn't you save me?"
@@ -256,7 +267,7 @@ label pro_3:
     ## She reaches for him.
     show nightmare_penny bleed_reach at dream_face, glitch("intense", "classic", "thick")
     with Dissolve(0.3)
-    "She is close enough to touch now. Her small cold hands close on my face."
+    "She is close enough to touch now. She reaches for me with both hands, small and cold, and they close on my face."
     pe "Count me, brother. Count me twice."
 
     ## The scream, and the cut.

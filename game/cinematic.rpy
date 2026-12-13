@@ -47,6 +47,9 @@ image nightmare_penny bleed_reach = "images/prologue/penny_bleed_reach.png"
 image tristan silhouette = "images/prologue/tristan.png"
 image mother motherly = "images/prologue/mother_motherly.png"
 image mother genuine = "images/prologue/mother_genuine.png"
+## Mirrored: Mother turned to face Penny across the carriage.
+image mother motherly_turned = Transform("images/prologue/mother_motherly.png", xzoom=-1)
+image mother genuine_turned = Transform("images/prologue/mother_genuine.png", xzoom=-1)
 
 image monster = "images/prologue/monster.png"
 image moon_glow = "images/prologue/fx/moon_glow.png"

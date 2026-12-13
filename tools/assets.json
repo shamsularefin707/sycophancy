@@ -7,7 +7,6 @@
   "black",
   "capital_gate_day",
   "capital_market_day",
-  "carriage_interior_dusk",
   "classroom_morning",
   "cloister_day",
   "cloister_evening",
@@ -34,6 +33,7 @@
   "festival_courtyard_night",
   "festival_great_hall_night",
   "festival_oak_night",
+  "forest_road_carriage",
   "forest_road_night",
   "geography_hall_day",
   "grahamfell_parlour_day",
@@ -66,8 +66,7 @@
   "west_wing_corridor_evening"
  ],
  "cgs": [
-  "chimera_penelope",
-  "penelope_nightmare"
+  "chimera_penelope"
  ],
  "numeric": [
   "courage",

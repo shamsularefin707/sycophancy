@@ -32,7 +32,7 @@ Builds are also kept for 30 days under each run on the **Actions** tab.
 
 - Backgrounds: save `game/images/bg/<name>.png` (or `.jpg`/`.webp`), 1280×720, using the names in
   `game/images.rpy` (for example `forest_road_night.png`). It replaces the placeholder automatically.
-- CGs: the same, in `game/images/cg/` (`penelope_nightmare.png`, `chimera_penelope.png`).
+- CGs: the same, in `game/images/cg/` (`chimera_penelope.png`).
 - Music and SFX: the cues are calls to `cue_music("…")` and `cue_sfx("…")` in the chapter files. Once you
   have audio files, map cue text to files in `game/engine.rpy` and play them there.
 

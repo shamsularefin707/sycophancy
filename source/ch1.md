@@ -205,7 +205,7 @@ He's quiet for a long time. Rudiger has stopped pretending to clean the practice
 
 **Felix:** I told your father that part. I have never told anyone else. We couldn't find that monster again either. Even the lord couldn't believe it. 
 
-**Felix:** It wasn't any beast I know. Grey hide, ridged like bark. Too many legs, bending wrong. It clicked when it moved, like a lock. Twenty years in that forest, and I've never seen its like, before or since.
+**Felix:** It wasn't any beast I know. Grey hide, ridged like bark. Too many legs, bending wrong. It howled like nothing living. Twenty years in that forest, and I've never seen its like, before or since.
 
 **Felix:** Your father didn't believe me at first. Then he wrote to the capital. Asked the crown for hunters, for soldiers, for anything.
 

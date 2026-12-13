@@ -721,9 +721,9 @@ label s2_11:
     scene bg dorm_room_night with dissolve
     $ cue_sfx("heavy rain")
     "The rain doesn't stop all night."
-    "I lie awake listening to it. At some point after the second bell, I hear something under the rain. Not a scream. Not a footstep. A sound like a lock clicking shut, very far away."
+    "I lie awake listening to it. At some point after the second bell, I hear something under the rain. Not a scream. Not a footstep. A howl, very far away, thin and gone almost before it starts."
     th "Monsters don't choose. That one chose."
-    th "The sound it made. Like a lock."
+    th "The sound it made. That howl."
     "I tell myself it's the rain. I count the beams until I fall asleep."
     scene bg forest_road_night at desaturate with dissolve
     $ cue_music("the music-box lullaby, out of tune")

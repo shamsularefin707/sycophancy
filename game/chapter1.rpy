@@ -126,7 +126,7 @@ label s1_3:
         fx "Monsters are hungry, or they're frightened, or they're defending something. They kill what's in front of them. They don't choose."
         fx "That one chose. It went through four of my men to reach that carriage, and it struck you like you were a branch in its way. And then it picked her up as gently as you'd pick up a sleeping cat."
         fx "I told your father that part. I have never told anyone else. We couldn't find that monster again either. Even the lord couldn't believe it."
-        fx "It wasn't any beast I know. Grey hide, ridged like bark. Too many legs, bending wrong. It clicked when it moved, like a lock. Twenty years in that forest, and I've never seen its like, before or since."
+        fx "It wasn't any beast I know. Grey hide, ridged like bark. Too many legs, bending wrong. It howled like nothing living. Twenty years in that forest, and I've never seen its like, before or since."
         fx "Your father didn't believe me at first. Then he wrote to the capital. Asked the crown for hunters, for soldiers, for anything."
         fx "They wrote back that northern forests breed northern stories, and the north should mind its own trees. The north has furs and soldiers, little lord. It doesn't have friends at court."
         tr "Why not?"
