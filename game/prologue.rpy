@@ -32,8 +32,8 @@ label pro_1:
     "The carriage rocks over roots as thick as a man's arm. Every jolt rattles the lantern on its hook, and every rattle throws the shadows around like loose coats."
     "For a six-year-old, counting trees is a fine sport."
 
-    show tristan silhouette at cine_pos(0.15, 0.56), focus("tristan")
-    show penny smug at cine_pos(0.47, 0.56), focus("penny"), breathe
+    show tristan silhouette at cine_pos(0.16, 0.52), focus("tristan")
+    show penny smug at cine_pos(0.46, 0.52), focus("penny"), breathe
     with dissolve
     pe "Thirty-one. Thirty-two. Brother, you skipped one."
     tr "I did not."
@@ -45,7 +45,7 @@ label pro_1:
     show penny neutral
     "Penelope is five. Her hair is the colour of frost on a window, grey-white, and it falls into her eyes no matter how many ribbons Mother ties in it. People in the villages stare at her hair. Mother says to let them stare, because staring is free and manners are not."
 
-    show mother motherly at cine_pos(0.83, 0.56), focus("mother")
+    show mother motherly at cine_pos(0.8, 0.52), focus("mother")
     with dissolve
     "Mother sits across from us with a book she hasn't turned a page of in an hour."
     mo "Both of you, lower your voices. Your uncle's men are listening for things that aren't trees."
@@ -160,7 +160,7 @@ label pro_2:
     show claw_scratch at blood_burst(0.6, 1.0) zorder 30
     show blood_slash at blood_burst(1.8, 0.95) zorder 31
     with redflash
-    show blood_splat at blood_stay(0.75) zorder 29
+    show blood_splat at blood_stay(0.4) zorder 29
     with heavy_shake
     pause 0.6
     window show
@@ -173,7 +173,7 @@ label pro_2:
     window hide
     scene bg pro_forest_road at cam_blur_close
     show penny taken_shaded at taken_pos
-    show blood_splat at blood_stay(0.45) zorder 29
+    show blood_splat at blood_stay(0.2) zorder 29
     with dissolve
     camera at vision_blur(0, 2, 0.0, 0.05)
     window show
@@ -244,17 +244,17 @@ label pro_3:
     tr "Penny, I'm sorry, I'm so sorry, I tried, I..."
 
     ## The smile goes.
-    show nightmare_penny bleed_angry at dream_hold, glitch("intense", "classic", "thin")
+    show nightmare_penny bleed_angry at dream_hold, glitch("normal", "classic", "thin")
     with Dissolve(0.25)
     pe "It should have been you, not me."
-    show nightmare_penny bleed_angry at dream_near, glitch("intense", "classic", "thin")
+    show nightmare_penny bleed_angry at dream_near, glitch("normal", "classic", "thick")
     "She walks closer. Every step, the blood runs faster."
     pe "It was right there. It hit you. Why didn't it take you?"
     pe "Why didn't you make it take you?"
     pe "Why didn't you save me?"
 
     ## She reaches for him.
-    show nightmare_penny bleed_reach at dream_face, glitch("extreme", "classic", "thick")
+    show nightmare_penny bleed_reach at dream_face, glitch("intense", "classic", "thick")
     with Dissolve(0.3)
     "She is close enough to touch now. Her small cold hands close on my face."
     pe "Count me, brother. Count me twice."

@@ -140,7 +140,7 @@ init -1 python:
 ## Night grade: cool, a touch desaturated.
 define GRADE_NIGHT = TintMatrix("#c4cdf0") * SaturationMatrix(0.85) * BrightnessMatrix(0.0)
 define GRADE_DREAD = TintMatrix("#b6bfdf") * SaturationMatrix(0.55) * BrightnessMatrix(-0.12)
-define GRADE_NIGHTMARE = TintMatrix("#d9b0b4") * SaturationMatrix(0.35) * BrightnessMatrix(-0.08)
+define GRADE_NIGHTMARE = TintMatrix("#e0b8bc") * SaturationMatrix(0.4) * BrightnessMatrix(0.03)
 
 ## Opening shot: start close, pull out slowly along the road.
 transform cam_establish:
@@ -195,11 +195,11 @@ transform cam_nightmare_blur:
     subpixel True
     xalign 0.5 yalign 0.5 zoom 1.05 blur 0
     matrixcolor GRADE_NIGHTMARE * BrightnessMatrix(0.0)
-    ease 1.2 blur 12 zoom 1.1 matrixcolor GRADE_NIGHTMARE * BrightnessMatrix(-0.1)
+    ease 1.2 blur 12 zoom 1.1 matrixcolor GRADE_NIGHTMARE * BrightnessMatrix(-0.04)
 
 transform cam_nightmare_held:
     xalign 0.5 yalign 0.5 zoom 1.1 blur 12
-    matrixcolor GRADE_NIGHTMARE * BrightnessMatrix(-0.1)
+    matrixcolor GRADE_NIGHTMARE * BrightnessMatrix(-0.04)
 
 ################################################################################
 ## Sprite placement
@@ -225,8 +225,8 @@ transform breathe:
 ## Monster, from afar: small, at the end of the road.
 transform monster_far:
     subpixel True
-    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 0.74 zoom 0.22 alpha 0.0
-    easein 2.0 alpha 1.0 zoom 0.25
+    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 0.76 zoom 0.27 alpha 0.0
+    easein 2.0 alpha 1.0 zoom 0.31
 
 ## Monster, close: fills the frame, still creeping in.
 transform monster_close:
@@ -236,8 +236,8 @@ transform monster_close:
     linear 12.0 zoom 1.18
 
 transform glow_far:
-    xalign 0.5 yalign 0.62 zoom 0.45 alpha 0.0
-    ease 2.0 alpha 0.8
+    xalign 0.5 yalign 0.6 zoom 0.7 alpha 0.0
+    ease 2.0 alpha 1.0
 
 transform glow_close:
     xalign 0.5 yalign 0.3 zoom 1.4 alpha 0.9
@@ -245,8 +245,8 @@ transform glow_close:
 ## Penny being carried off.
 transform taken_pos:
     subpixel True
-    xanchor 0.5 yanchor 1.0 xpos 0.52 ypos 1.05 zoom 0.66
-    linear 14.0 xpos 0.6 ypos 0.97 zoom 0.6
+    xanchor 0.5 yanchor 1.0 xpos 0.52 ypos 1.0 zoom 0.58
+    linear 14.0 xpos 0.6 ypos 0.96 zoom 0.54
 
 ## Nightmare Penny: walks in, then closes the distance.
 transform dream_far:
@@ -256,26 +256,26 @@ transform dream_far:
 
 transform dream_mid:
     subpixel True
-    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 1.08 zoom 0.52
-    ease 0.8 zoom 0.64
+    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 1.06 zoom 0.5
+    ease 0.8 zoom 0.58
 
 transform dream_hold:
     subpixel True
-    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 1.08 zoom 0.64
+    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 1.06 zoom 0.58
 
 transform dream_near:
     subpixel True
-    xanchor 0.5 yanchor 0.0 xpos 0.5 ypos 0.103 zoom 0.64
-    ease 1.6 zoom 0.9 ypos -0.02
+    xanchor 0.5 yanchor 0.0 xpos 0.5 ypos 0.175 zoom 0.58
+    ease 1.6 zoom 0.8 ypos 0.1
 
 transform dream_face:
     subpixel True
-    xanchor 0.5 yanchor 0.0 xpos 0.5 ypos -0.02 zoom 0.9
-    ease 2.0 zoom 1.2 ypos -0.08
+    xanchor 0.5 yanchor 0.0 xpos 0.5 ypos 0.1 zoom 0.85
+    ease 2.0 zoom 1.0 ypos 0.09
 
 transform dream_face_hold:
     subpixel True
-    xanchor 0.5 yanchor 0.0 xpos 0.5 ypos -0.08 zoom 1.2
+    xanchor 0.5 yanchor 0.0 xpos 0.5 ypos 0.09 zoom 1.0
 
 ################################################################################
 ## VFX
