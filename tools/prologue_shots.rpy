@@ -35,7 +35,6 @@ init 999 python:
                 _pro_shot()
                 os._exit(0)
         config.label_callback = _pro_label
-        config.overlay_screens.append("pro_shotter")
 
 screen pro_shotter():
     zorder 2000
@@ -44,5 +43,6 @@ screen pro_shotter():
 
 label splashscreen:
     if _PS:
+        show screen pro_shotter
         jump prologue
     return
