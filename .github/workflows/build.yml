@@ -217,6 +217,12 @@ jobs:
           $note"
               gh release create "$T" -R "$GITHUB_REPOSITORY" --latest --target "$GITHUB_SHA" \
                 --title "Psycofancy Part 1 $T" --notes "$body" "${files[@]}"
+            else
+              # Same version, newer build of the same commit range: add any file it is missing (e.g. an APK).
+              have="$(gh release view "$T" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+              for f in "${files[@]}"; do
+                grep -qx "$f" <<< "$have" || gh release upload "$T" "$f" -R "$GITHUB_REPOSITORY"
+              done
             fi
           fi
 
