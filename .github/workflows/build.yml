@@ -88,6 +88,7 @@ jobs:
           set -euo pipefail
           N="${{ github.run_number }}"
           V="0.1.$N"
+          [ -f VERSION ] && V="$(tr -d ' \n' < VERSION)"
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then V="${GITHUB_REF_NAME#v}"; fi
           jq --argjson n "$N" --arg v "$V" '.numeric_version = $n | .version = $v' android.json > android.tmp && mv android.tmp android.json
           sed -i -E "s/^define config.version = \".*\"/define config.version = \"$V\"/" game/options.rpy
@@ -205,6 +206,19 @@ jobs:
           gh release delete playtest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create playtest -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
             --title "Part 1 playtest (build $N)" --notes "$note" "${files[@]}"
+          # A new number in VERSION publishes a versioned release (v<VERSION>) once, marked latest.
+          if [ -f "$GITHUB_WORKSPACE/VERSION" ]; then
+            T="v$(tr -d ' \n' < "$GITHUB_WORKSPACE/VERSION")"
+            if ! gh release view "$T" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              notes_file="$GITHUB_WORKSPACE/release-notes/$T.md"
+              body="$note"
+              [ -f "$notes_file" ] && body="$(cat "$notes_file")
+
+          $note"
+              gh release create "$T" -R "$GITHUB_REPOSITORY" --latest --target "$GITHUB_SHA" \
+                --title "Psycofancy Part 1 $T" --notes "$body" "${files[@]}"
+            fi
+          fi
 
       - name: Prologue preview shots
         continue-on-error: true
