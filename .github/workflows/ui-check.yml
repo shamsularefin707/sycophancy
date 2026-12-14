@@ -1,0 +1,51 @@
+name: UI check
+
+# Quick check for work in progress: lint + UI screenshots, no builds.
+# Runs on pushes to ci-check/* branches. Screenshots are uploaded as an
+# artifact; any Ren'Py traceback is printed in the log.
+
+on:
+  push:
+    branches: ["ci-check/**"]
+
+env:
+  RENPY_VERSION: "8.6.2"
+  RENPY: /home/runner/renpy-sdk
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore Ren'Py SDK cache
+        id: sdk-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.RENPY }}
+          key: renpy-${{ env.RENPY_VERSION }}-rapt-v1
+      - name: Download Ren'Py SDK
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/$RENPY_VERSION/renpy-$RENPY_VERSION-sdk.tar.bz2"
+          tar xjf sdk.tar.bz2 && mv "renpy-$RENPY_VERSION-sdk" "$RENPY"
+      - name: Lint
+        run: |
+          "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" lint 2>&1 | tail -40
+      - name: UI screenshots
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri >/dev/null 2>&1 || true
+          cp tools/screenshot_test.rpy game/
+          mkdir -p "$RUNNER_TEMP/ui"
+          SYC_SCREENS="$RUNNER_TEMP/ui" SDL_AUDIODRIVER=dummy timeout 240 \
+            xvfb-run -a -s "-screen 0 1280x720x24" "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/run.txt" 2>&1 || true
+          tail -30 "$RUNNER_TEMP/run.txt"
+          echo "----- traceback.txt"; cat traceback.txt 2>/dev/null || echo none
+          echo "----- errors.txt"; cat errors.txt 2>/dev/null || echo none
+          ls "$RUNNER_TEMP/ui"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-shots
+          path: ${{ runner.temp }}/ui
