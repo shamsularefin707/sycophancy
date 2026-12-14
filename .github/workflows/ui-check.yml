@@ -44,6 +44,7 @@ jobs:
           tail -30 "$RUNNER_TEMP/run.txt"
           echo "----- traceback.txt"; cat traceback.txt 2>/dev/null || echo none
           echo "----- errors.txt"; cat errors.txt 2>/dev/null || echo none
+          echo "----- step log"; cat "$RUNNER_TEMP/ui/log.txt" 2>/dev/null || echo none
           ls "$RUNNER_TEMP/ui"
       - uses: actions/upload-artifact@v4
         with:

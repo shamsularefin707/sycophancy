@@ -8,9 +8,17 @@ init 999 python:
     if SYC_SCREENS:
         _test_start = "syc_screens"
 
+init python:
+    def syc_log(msg):
+        with open(os.path.join(SYC_SCREENS or "/tmp", "log.txt"), "a") as f:
+            f.write(msg + "\n")
+
 label syc_shot(name, wait=0.8):
+    $ syc_log("pause " + name)
     $ renpy.pause(wait, hard=True)
+    $ syc_log("shot " + name)
     $ renpy.screenshot(os.path.join(SYC_SCREENS, name + ".png"))
+    $ syc_log("done " + name)
     return
 
 label syc_screens:
