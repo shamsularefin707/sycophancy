@@ -179,8 +179,8 @@ transform menu_drift:
 transform menu_penny_pos(face):
     subpixel True
     xanchor 0.5 yanchor 1.0 xpos 0.76
-    ypos (1.06 if face == "full" else 1.04)
-    zoom (0.6 if face == "full" else 0.62)
+    ypos (1.06 if face == "full" else 1.02)
+    zoom (0.6 if face == "full" else 0.5)
     on show:
         alpha 0.0
         linear 0.25 alpha 1.0
@@ -215,8 +215,8 @@ screen main_menu():
     vbox:
         style_prefix "mainnav"
         xpos 90
-        ypos 330
-        spacing 4
+        ypos 290
+        spacing 0
         textbutton _("Begin") action Start() hovered SetScreenVariable("face", "happy") unhovered SetScreenVariable("face", "full")
         textbutton _("Continue") action ShowMenu("load") hovered SetScreenVariable("face", "happy") unhovered SetScreenVariable("face", "full")
         textbutton _("Notebook") action ShowMenu("notebook") hovered SetScreenVariable("face", "smug") unhovered SetScreenVariable("face", "full")
@@ -226,7 +226,7 @@ screen main_menu():
         if renpy.variant("pc") or renpy.variant("web"):
             textbutton _("Quit") action Quit(confirm=False) hovered SetScreenVariable("face", "pout") unhovered SetScreenVariable("face", "full")
 
-    text "v[config.version] · playtest build" size 16 color "#6d6075" xalign 0.02 yalign 0.98
+    text "v[config.version] · playtest build" size 16 color "#8a7d92" xalign 0.985 yalign 0.985
 
 style mainnav_button:
     padding (0, 4)

@@ -148,13 +148,13 @@ screen nb_spread(entries, spread, writing_index=-1, hide_index=-1):
                 xpos x0 ypos 92 xsize 470 spacing 16
                 text ("No. %d" % (i + 1)) font NB_FONT size 30 color NB_INK_DIM
                 if i == writing_index:
-                    text etext font NB_FONT size 34 color NB_INK line_spacing 2 slow_cps 38
+                    text etext font NB_FONT size 40 color NB_INK line_spacing 2 slow_cps 38
                 else:
-                    text etext font NB_FONT size 34 color NB_INK line_spacing 2
+                    text etext font NB_FONT size 40 color NB_INK line_spacing 2
             if escene:
                 text (_("noted in: ") + escene) font NB_FONT size 24 color NB_INK_DIM xpos x0 ypos 770 xsize 470
         $ pg = spread * NB_PER_SPREAD + side + 1
-        text str(pg) font NB_FONT size 24 color NB_INK_DIM xpos (x0 + 225) ypos 832
+        text str(pg) font NB_FONT size 26 color NB_INK_DIM xpos (x0 + 225) ypos 815
 
 ## ---------------------------------------------------------------- browsing
 
