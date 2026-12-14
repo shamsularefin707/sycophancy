@@ -8,6 +8,9 @@ on:
   push:
     branches: ["ci-check/**"]
 
+permissions:
+  contents: write
+
 env:
   RENPY_VERSION: "8.6.2"
   RENPY: /home/runner/renpy-sdk
@@ -46,7 +49,11 @@ jobs:
           echo "----- errors.txt"; cat errors.txt 2>/dev/null || echo none
           echo "----- step log"; cat "$RUNNER_TEMP/ui/log.txt" 2>/dev/null || echo none
           ls "$RUNNER_TEMP/ui"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ui-shots
-          path: ${{ runner.temp }}/ui
+      - name: Publish screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/ui" && zip -q ui-shots.zip *.png
+          gh release delete ui-check --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create ui-check -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "UI check screenshots" --notes "Screenshots from the last ci-check run." ui-shots.zip
