@@ -47,6 +47,19 @@ screen say(who, what):
 
         text what id "what" style "say_dialogue"
 
+        ## Write this line (or the clue in it) into the notebook.
+        textbutton _("{font=DejaVuSans.ttf}\u270e{/font} Note"):
+            style "note_button"
+            text_style "note_button_text"
+            action Function(take_note)
+            xalign 0.985 ypos 12
+
+    key "n" action Function(take_note)
+
+    ## The first clue of the game asks once.
+    if nb_show_tutorial():
+        use note_tutorial
+
 style window:
     xfill True
     yalign 1.0
@@ -55,6 +68,13 @@ style window:
     padding (0, 0)
 
 style say_window is window
+style note_button:
+    padding (10, 4)
+style note_button_text:
+    font F_TITLE
+    size 18
+    color "#8f7f97"
+    hover_color C_HOVER
 style say_label:
     font F_NAME
     size 30
@@ -89,6 +109,11 @@ screen choice(items):
     vbox:
         for i in items:
             textbutton i.caption action i.action
+    ## Check your notes before choosing.
+    textbutton _("Check notebook"):
+        action ShowMenu("notebook")
+        xalign 0.97 yalign 0.04
+        text_font F_TITLE text_size 20 text_color "#a493ab" text_hover_color C_HOVER
 
 style choice_vbox:
     xalign 0.5
@@ -125,6 +150,7 @@ screen quick_menu():
             textbutton _("Back") action Rollback()
             textbutton _("History") action ShowMenu("history")
             textbutton _("Notebook") action ShowMenu("notebook")
+            textbutton _("Note") action Function(take_note)
             textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Auto") action Preference("auto-forward", "toggle")
             textbutton _("Save") action ShowMenu("save")
@@ -534,7 +560,9 @@ screen part_summary():
                         ("noz", "Nozel"), ("mer", "Meriel"), ("fri", "Fredrich"), ("mom", "Mother"),
                         ("fam", "Father"), ("prof", "Diplomacy prof.")]:
                     text lbl + ": " + str(getattr(store, k)) size 20
-        null height 10
+        null height 6
+        text (_("Clues written in the notebook: %d of %d") % (clues_found, CLUE_TOTAL)) size 22 color C_TEXT
+        null height 6
         text _("Thank you for playing. Please tell Arefin what you thought!") size 22 color C_DIM
     textbutton _("Return to the title screen") action Return() xalign 0.95 yalign 0.95 text_font F_TITLE text_color C_ACCENT text_hover_color C_HOVER
 

@@ -361,8 +361,8 @@ label pro_4:
     th "So maybe the monster only took what the sickness would have taken anyway."
     th "That's what I tell myself. Every time. And every time, I realise what kind of monster that thought makes me."
     th "And every time, the same question is waiting underneath it."
+    $ clue("The forest night. The monster struck me, ignored me, and took only Penelope.")
     th "Why her and not me? It hit me. It had me. And if not me, why not both of us?"
-    $ note("The forest night. The monster struck me, ignored me, and took only Penelope.")
     "Outside, the sky is starting to grey. In a season, I'm supposed to sit the entrance exam for Hollustia Academy."
     "I would rather sit in the forest again."
     scene bg black with dissolve

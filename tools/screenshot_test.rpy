@@ -51,21 +51,25 @@ label syc_screens:
     $ pe("Thirty-one. Thirty-two. Brother, you skipped one. The crooked one had a face, and it was smiling at us the whole way past.", interact=False)
     call syc_shot("05_textbox", 1.0)
 
-    ## Notebook: prompt, writing, browsing.
-    $ current_chapter = "Prologue"
-    $ current_place = "Gullielmo Manor, Tristan's bedroom"
-    $ notebook[:] = [{"text": "The forest night. The monster struck me, ignored me, and took only Penelope.", "scene": "Prologue · Gullielmo Manor, Tristan's bedroom"}, {"text": "The cleaner carried a wardrobe alone that took three porters to bring up. \"Clean living.\"", "scene": "Chapter 2 · Hollustia Academy, the dormitory stairs"}, {"text": "The Professor of Diplomacy knew Penelope was taken from the carriage. The official record says fever.", "scene": "Chapter 2 · Lecture hall"}]
+    ## Notebook: first-clue question, writing, browsing.
+    $ current_chapter = "Chapter 2"
+    $ current_place = "Hollustia Academy, the library, then the librarian's desk"
+    $ notebook[:] = [{"text": "The forest night. The monster struck me, ignored me, and took only Penelope.", "scene": "Prologue · Gullielmo Manor, Tristan's bedroom", "clue": True}, {"text": "Helios: \u201cYoungest princes in my family are always sickly. It's practically tradition.\u201d", "scene": "Chapter 2 · Hollustia Academy, the dining hall", "clue": False}]
     scene bg pro_ceiling at ceiling_rest
-    show screen note_prompt
-    call syc_shot("06_note_prompt", 1.0)
-    hide screen note_prompt
-    show screen notebook_write(index=2)
+    $ clue("Safrene is sixteen and has never been ill. Her mother paid guards who never left her alone. \"They will not take this one.\" The guards were dismissed at the academy gate.")
+    $ persistent.notebook_tutorial_done = False
+    $ th("She has never been ill. Not once. Her mother paid for that, and the academy gate undid it.", interact=False)
+    call syc_shot("06_first_clue_question", 1.0)
+    $ nb_tutorial_done()
+    $ take_note()
     call syc_shot("07_notebook_opening", 0.5)
     call syc_shot("08_notebook_written", 3.6)
     hide screen notebook_write
     show screen notebook
     call syc_shot("09_notebook_browse", 0.8)
     hide screen notebook
+    $ th("She has never been ill. Not once. Her mother paid for that, and the academy gate undid it.", interact=False)
+    call syc_shot("09b_note_button", 0.6)
 
     ## P.4 ceiling.
     scene bg pro_ceiling at ceiling_wake

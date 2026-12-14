@@ -55,8 +55,8 @@ label s2_1:
     cl "Evening, young lord. Mind the step."
     tr "You're... very strong."
     cl "{i}(a slow smile){/i} Clean living, young lord. Mind the step."
+    $ clue("The cleaner carried a wardrobe alone that took three porters to bring up. \"Clean living.\"")
     th "With a body like that, he could be a knight captain. Why is he scrubbing floors?"
-    $ note("The cleaner carried a wardrobe alone that took three porters to bring up. \"Clean living.\"")
     "At the tenth bell, the gate guard comes along the east wing with his lantern, checking every door. He doesn't knock. He just pauses outside each one, as if he's listening to who is breathing inside."
 
 label s2_2:
@@ -116,7 +116,7 @@ label s2_2:
     if c_chapter2_2 == 3:
         "I let it go. The professor moves on to the vineyards of Fenolia. The hall relaxes."
         th "It's history. It's a thousand years old. It doesn't matter."
-    $ note("Official history: the elves cursed human children with the Pale Curse as they died. Grey-white hair \"the colour of their own\".")
+    $ clue("Official history: the elves cursed human children with the Pale Curse as they died. Grey-white hair \"the colour of their own\".")
 
 label s2_3:
     $ location_card("Hollustia Academy, the Diplomacy lecture hall", "Afternoon")
@@ -133,8 +133,8 @@ label s2_3:
     pd "There has never been another like him. There never will be."
     "Around me, students take notes. Nobody looks up."
     th "The History professor loves Arthur the way a scholar loves a good book."
+    $ clue("The Professor of Diplomacy speaks of King Arthur with unusual reverence, like a servant speaking of his master, not a scholar of a dead king.")
     th "This man loves him the way a priest loves a saint."
-    $ note("The Professor of Diplomacy speaks of King Arthur with unusual reverence, like a servant speaking of his master, not a scholar of a dead king.")
     pd "Lord Gullielmo."
     "I jump. Every head in the room turns."
     pd "Your house holds the northern border. Tell me. What is the first duty of a subject?"
@@ -182,8 +182,8 @@ label s2_3:
         pd "Good. The past is where it belongs. Leave it there, and it will leave you alone."
     "He dismisses me with a small wave of those soldier's hands."
     th "It isn't widely known. Father made sure of that. The official record says Penelope died of fever."
+    $ clue("The Professor of Diplomacy knew Penelope was taken from the carriage. The official record says fever.")
     th "So how does a Diplomacy professor in the capital know she was taken from a carriage?"
-    $ note("The Professor of Diplomacy knew Penelope was taken from the carriage. The official record says fever.")
 
 label s2_4:
     $ location_card("Hollustia Academy, the library", "Evening")
@@ -251,8 +251,8 @@ label s2_4:
         he "Forgive me. I don't get to talk to many people my own age. I'm out of practice."
     he "Will you come back tomorrow? I'll be here. I'm always here. You could tell me what the north is really like, and I could tell you which books in this library are lying."
     tr "Which books are lying?"
+    $ clue("Helios: \"Youngest princes in my family are always sickly. It's practically tradition.\"")
     he "{i}(cheerfully){/i} Most of them."
-    $ note("Helios: \"Youngest princes in my family are always sickly. It's practically tradition.\"")
 
 label s2_5:
     $ location_card("Hollustia Academy, the training yard, the dining hall, the cloister", "The second week")
@@ -329,8 +329,8 @@ label s2_5:
     if c_chapter2_7 == 1:
         me "Thank you. You're... easier to talk to than you look. You look like you're always about to leave."
     if c_chapter2_7 == 2:
+        $ clue("Meriel: palace records show every youngest prince for centuries was \"of delicate health\" and \"kept from court\".")
         me "{i}(thinking about it){/i} Because you looked at the prince the way my father looks at a page that doesn't add up. I thought you'd want the rest of the sum."
-        $ note("Meriel: palace records show every youngest prince for centuries was \"of delicate health\" and \"kept from court\".")
 
 label s2_6:
     $ location_card("Hollustia Academy, the courtyard", "Midday")
@@ -437,9 +437,9 @@ label s2_7:
     sf "Children with my hair die by twelve. Fourteen if they're lucky. Everybody knows that. I'm sixteen."
     sf "My mother died last winter. The guards were dismissed at the academy gate, because students can't bring armed men past it. And for the first time in my whole life, I'm alone at night."
     sf "I keep waiting to feel sick. To start burning out, the way they say we do. I don't. I've never been ill a day in my life."
+    $ clue("Safrene: children vanished from Demetive lands every year, most with grey-white hair. Her mother kept a book of their names.")
+    $ clue("Safrene is sixteen and has never been ill. Her mother paid guards who never left her alone. \"They will not take this one.\" The guards were dismissed at the academy gate.")
     sf "So either I'm the luckiest girl in Aionia. Or the Pale Curse isn't what everybody says it is."
-    $ note("Safrene: children vanished from Demetive lands every year, most with grey-white hair. Her mother kept a book of their names.")
-    $ note("Safrene is sixteen and has never been ill. Her mother paid guards who never left her alone. \"They will not take this one.\" The guards were dismissed at the academy gate.")
     menu:
         "\"My sister never got sick either. Not once.\"":
             $ c_chapter2_10 = 1
@@ -473,8 +473,8 @@ label s2_7:
     tr "Forest-tribe runes. The northern trappers use them. Felix taught me, for passing notes in chapel."
     sf "Show me."
     "I write out the alphabet for her. She copies it once, reads my margin back to me without a single mistake, and smiles."
+    $ clue("I taught Safrene the northern forest-tribe runes. She learned them in minutes.")
     sf "Useful. A script nobody here can read."
-    $ note("I taught Safrene the northern forest-tribe runes. She learned them in minutes.")
 
 label s2_8:
     $ location_card("Hollustia Academy, around the grounds", "The free-time week")
@@ -717,8 +717,8 @@ label s2_10:
         sf "Breakfast. Bring the bestiary. I want to see the drawing of the thing with too many legs."
         "She walks away through the rain toward the dormitory, her ribbon dark and wet against her hair. At the gate, the guard nods to her as she passes."
         th "I should have walked her back. I'll think that every day for a long time."
-    $ note("Festival night. Safrene wore a pale blue ribbon. It rained after midnight, and she walked back through the rain.")
-    $ note("Safrene: a \"curse levy\" paid to the crown for each vanished child. The seal on her family's ruinous loans wasn't a bank's. She thinks she knows whose it is.")
+    $ clue("Festival night. Safrene wore a pale blue ribbon. It rained after midnight, and she walked back through the rain.")
+    $ clue("Safrene: a \"curse levy\" paid to the crown for each vanished child. The seal on her family's ruinous loans wasn't a bank's. She thinks she knows whose it is.")
 
 label s2_11:
     $ location_card("Hollustia Academy, Tristan's room, then the classroom", "Night to morning")

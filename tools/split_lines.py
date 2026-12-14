@@ -16,7 +16,7 @@ WIDTH, MAX_LINES = 980, 3
 
 def _speakers():
     src = open(os.path.join(HERE, "..", "game", "characters.rpy"), encoding="utf-8").read()
-    return set(re.findall(r"^define (\w+) = Character", src, re.M))
+    return set(re.findall(r"^define (\w+)\s*=\s*Character", src, re.M))
 
 SPEAKERS = _speakers()
 SAY = re.compile(r'^(\s*)(?:(\w+) )?"((?:[^"\\]|\\.)*)"\s*$')
@@ -87,3 +87,32 @@ if __name__ == "__main__":
         s2, n = split_rpy(s)
         open(path, "w", encoding="utf-8").write(s2)
         print(path, "split", n, "lines")
+
+
+NOTE = re.compile(r'^(\s*)\$ (?:note|clue)\((.*)\)\s*$')
+
+def place_clues(src):
+    """Turn `$ note("...")` after a clue's line into `$ clue("...")` just before it,
+    so the clue is live while its line is on screen."""
+    lines = src.split("\n")
+    out = []
+    for line in lines:
+        m = NOTE.match(line)
+        if m:
+            ind = m.group(1)
+            call = "%s$ clue(%s)" % (ind, m.group(2))
+            # previous say line at the same indent, skipping blanks
+            j = len(out) - 1
+            while j >= 0 and not out[j].strip():
+                j -= 1
+            pm = SAY.match(out[j]) if j >= 0 else None
+            if pm and pm.group(1) == ind and (pm.group(2) is None or pm.group(2) in SPEAKERS):
+                out.insert(j, call)
+                continue
+            out.append(call)
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+def count_clues(paths):
+    return sum(len(re.findall(r'^\s*\$ clue\(', open(p, encoding="utf-8").read(), re.M)) for p in paths)

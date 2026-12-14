@@ -130,8 +130,8 @@ label s1_3:
         fx "Your father didn't believe me at first. Then he wrote to the capital. Asked the crown for hunters, for soldiers, for anything."
         fx "They wrote back that northern forests breed northern stories, and the north should mind its own trees. The north has furs and soldiers, little lord. It doesn't have friends at court."
         tr "Why not?"
+        $ clue("Felix: the monster went through four knights to reach the carriage and chose Penelope. \"The only thing worse than a monster that kills is a monster that's obeying someone.\"")
         fx "Because it makes no sense. And because the only thing worse than a monster that kills is a monster that's obeying someone."
-        $ note("Felix: the monster went through four knights to reach the carriage and chose Penelope. \"The only thing worse than a monster that kills is a monster that's obeying someone.\"")
         th "Obeying someone."
         th "I don't want that thought. I want to put it back where it came from."
         fx "{i}(standing, brisk again){/i} Enough. Forty days, little lord. If you're going to be best at nothing, at least be good at everything in front of the examiners. Again."
@@ -305,8 +305,8 @@ label s1_6:
     tr "It's more interesting than anything I could tell you."
     me "{i}(a small smile){/i} The proctor at the front, the one with the long nose. He walks the left aisle every quarter hour and the right aisle every half hour. My father says he's done it for twenty years."
     tr "Why would your father know that?"
+    $ clue("Meriel Sprefia: her father works in the palace records office. \"They record everything.\"")
     me "Records office. They record everything. Even proctors."
-    $ note("Meriel Sprefia: her father works in the palace records office. \"They record everything.\"")
     $ cue_sfx("a bell")
     "Proctor" "Candidates. You have three hours. Turn your papers."
     "The written exam. Mathematics first. I get through it the way I get through most things: competently, without brilliance, double-checking everything twice."
@@ -341,8 +341,8 @@ label s1_7:
     "Binding salts. Simple, if you're careful, and lethal if you're not. You dissolve grey ash-ore in heated acid, add bitterroot, and let the water burn off until a fine grey crust forms."
     "The fumes are sharp enough to make your eyes water, and they cling to everything. My tutor in the north used to say you could smell a careless alchemist from three rooms away."
     "I work slowly. I measure everything twice."
+    $ clue("Binding salts: a fine grey crust like ash, with a sharp, bitter smell that clings to everything.")
     "The crust forms on the glass: grey, fine as ash, with a smell like a bitter lemon dropped in a forge. I scrape it into the dish."
-    $ note("Binding salts: a fine grey crust like ash, with a sharp, bitter smell that clings to everything.")
     "Examiner" "{i}(inspecting){/i} Clean. Dry. Correct grain. Adequate, Gullielmo."
     th "Adequate. The family word."
     "At the next bench, a broad-shouldered boy with sunburnt arms has set his acid on fire and is trying to put it out with his hat."
@@ -455,8 +455,8 @@ label s1_8:
     "Candidate" "She must have cheated. They can't let a pale sickness girl take first."
     "At the edge of the crowd, alone, the grey-haired girl reads her own name. Her face doesn't change at all. Then she turns and walks away through the gate, and the crowd opens to let her pass, the way water opens around a stone."
     th "Safrene von Demetive."
+    $ clue("Safrene von Demetive placed first of all candidates. Her family, eastern Counts, lost everything 8 years ago.")
     th "First out of five hundred. And they're still stepping away from her."
-    $ note("Safrene von Demetive placed first of all candidates. Her family, eastern Counts, lost everything 8 years ago.")
 
 label s1_9:
     $ location_card("Hollustia Academy, the Great Hall", "The entrance ceremony")

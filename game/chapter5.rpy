@@ -86,8 +86,8 @@ label s5_2:
     "Vast, grey, dead roots, thick as towers, threaded through the earth in every direction, above us and below us and beside us. They're smooth and pale and dry, like the bones of something that once filled the whole sky."
     "I put my hand against one. It's warm. And under my palm, so faint I might be imagining it, there's a pulse. Not a heartbeat. Slower. Like a tide."
     th "This is a tree. This was a tree. A tree so big its dead roots are bigger than the academy above them."
+    $ clue("Beneath the alchemy hall: a cavern of vast dead roots, grey as bone and faintly warm, with a slow pulse like a tide.")
     th "What kind of tree grows roots like this? And what kind of thing would build a cellar inside its corpse?"
-    $ note("Beneath the alchemy hall: a cavern of vast dead roots, grey as bone and faintly warm, with a slow pulse like a tide.")
     "Between the roots, someone has built rooms."
     scene bg facility_main with dissolve
     $ cue_music("facility theme, low hum, dripping water")
@@ -103,8 +103,8 @@ label s5_2:
                 "{i}Subject forty-two. Pale lineage. {/i}{i}Response weak. Unfit for the vessel. Drained and prepared for the master's table. Remains to the furnace.{/i}"
                 th "Drained. Prepared. For someone's table."
                 th "They aren't just killing them. Someone is eating them."
+                $ clue("Facility journal, in the margin-writer's hand: \"Subject forty-one. Pale lineage. Mana response strong. Retained for the master.\" \"Subject forty-two... Rendered.\"")
                 "My stomach turns over."
-                $ note("Facility journal, in the margin-writer's hand: \"Subject forty-one. Pale lineage. Mana response strong. Retained for the master.\" \"Subject forty-two... Rendered.\"")
             "The ledger in the iron box" if "2" not in inv_chapter5_3:
                 $ inv_chapter5_3.add("2")
                 "An iron box with its lid propped open. Inside, a ledger: dates in one column, names in the next, places in the third. Hundreds of entries. Thousands."
@@ -114,8 +114,8 @@ label s5_2:
                 th "Day thirty. The night of the festival."
                 "I turn back the pages with shaking fingers, years at a time, until the ink goes brown."
                 th "Gullielmo, P. Northern road. Received."
+                $ clue("Facility ledger: \"Day 30. Demetive, S. Hollustia. Received.\" And ten years ago: \"Gullielmo, P. Northern road. Received.\"")
                 "The date is ten years ago."
-                $ note("Facility ledger: \"Day 30. Demetive, S. Hollustia. Received.\" And ten years ago: \"Gullielmo, P. Northern road. Received.\"")
                 $ fear += 1
                 $ courage += 1
             "The empty cage at the end of the row" if "3" not in inv_chapter5_3:
@@ -124,8 +124,8 @@ label s5_2:
                 "Caught on a rough edge of the iron, where the scrubbing brush couldn't reach, there's a single hair. Long, and grey-white."
                 "And beside it, snagged on the same edge, a short thread of pale blue silk."
                 th "Her ribbon was in Ester's locker. Bone dry. Pressed flat."
+                $ clue("The last cage: freshly scrubbed. A grey-white hair and a thread of pale blue silk caught on the bars.")
                 th "Because they took it off her here, and washed it, and ironed it, and carried it back up those stairs."
-                $ note("The last cage: freshly scrubbed. A grey-white hair and a thread of pale blue silk caught on the bars.")
             "The small leather book on the far desk" if "4" not in inv_chapter5_3:
                 $ inv_chapter5_3.add("4")
                 "On the far desk, set apart from the papers as if someone has been reading it with interest, there's a small leather notebook, worn soft at the corners."
@@ -143,7 +143,7 @@ label s5_2:
                     "I put it inside my coat, against my chest, next to the scrap of runes. It feels heavier than it is."
                 if c_chapter5_4 == 2:
                     th "If it's gone, they'll know someone was here. I leave it. I hate myself for leaving it."
-                $ note("Safrene's mother's book of names, on a desk in the facility. Someone has ticked every name.")
+                $ clue("Safrene's mother's book of names, on a desk in the facility. Someone has ticked every name.")
     if withR:
         ru "Young master. Over there. The deepest cage. Something moved."
 
@@ -236,8 +236,8 @@ label s5_3:
             if withR:
                 "Rudiger holds me by both shoulders the whole time, so I can't go into the flames after her. I hate him for it. I will thank him for it for the rest of my life."
             "The dead roots around the cage don't catch. They only darken, as if they've seen this before."
+            $ clue("I burned what was left of Penelope, at her asking. She hummed Mother's lullaby.")
             th "The smoke. Someone will smell the smoke."
-            $ note("I burned what was left of Penelope, at her asking. She hummed Mother's lullaby.")
         if c_chapter5_6 == 2:
             "The flint is in my hand. My hand won't move."
             tr "I'm sorry. Penny, I'm sorry. I can't. I can't."
@@ -247,7 +247,7 @@ label s5_3:
         "I back away until a root stops me. Its eyes follow me the whole way. They are her eyes. They have always been her eyes."
         "I turn my head so I don't have to see them."
         th "Coward. Again. Ten years, and I'm still the boy on the carriage floor."
-    $ note("The deepest cage: a chimera with Penelope's face, her hair, her scar. It counts, the way she counted trees. It clicks, like the thing on the forest road.")
+    $ clue("The deepest cage: a chimera with Penelope's face, her hair, her scar. It counts, the way she counted trees. It clicks, like the thing on the forest road.")
 
 label s5_4:
     $ location_card("Beneath the academy", "The guard")
@@ -288,7 +288,7 @@ label s5_4:
             th "The margin-writer. It was him. All along, it was him."
         "When the footsteps are gone, I take the document."
         $ took_seal = True
-        $ note("The guard writes in the small, neat hand from the archive margins. He spoke to the chimera kindly. \"The master's pleased with you.\"")
+        $ clue("The guard writes in the small, neat hand from the archive margins. He spoke to the chimera kindly. \"The master's pleased with you.\"")
     if c_chapter5_7 == 2:
         if not (withR):
             jump ending_silenced

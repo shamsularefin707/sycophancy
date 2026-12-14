@@ -33,8 +33,8 @@ label s4_1:
     th "The festival was the thirtieth."
     th "They signed her withdrawal the day before she vanished."
     th "Or a clerk filled in the papers ahead of time, because they always come in, and nobody ever checks the date on a girl like her. A lazy hand, not a guilty one."
+    $ clue("Safrene's withdrawal form is signed and dated the day before the festival. Before she disappeared.")
     th "But a lazy hand only fills in papers early when he already knows they'll be needed."
-    $ note("Safrene's withdrawal form is signed and dated the day before the festival. Before she disappeared.")
     li "{i}(quietly){/i} Yes. I saw that too. I've been staring at it for three nights."
     li "Now. Look at this."
     "He goes along the wall, pulling drawers. One every five years or so. Ten years ago. Fifteen. Thirty. Forty-five. Sixty. He pulls out a withdrawal notice from each one and lays them side by side under the candle."
@@ -47,8 +47,8 @@ label s4_1:
     li "And look at the ages, boy. Fourteen. Fourteen and a half. Fifteen. Never older. Not once."
     li "Back then Hollustia took students at fourteen. Ten years ago, the entry age was raised to sixteen by royal decree. Since then, not one pale-haired student has reached this academy."
     li "Until her."
+    $ clue("The withdrawn pale-haired students were all fourteen or fifteen. Ten years ago a royal decree raised Hollustia's entry age to sixteen. Safrene was the first pale-haired student to reach the academy since.")
     th "Raised to sixteen. As if someone knew they'd never live that long. Or made very sure of it."
-    $ note("The withdrawn pale-haired students were all fourteen or fifteen. Ten years ago a royal decree raised Hollustia's entry age to sixteen. Safrene was the first pale-haired student to reach the academy since.")
     li "Forty years I've worked here. Twenty-three students like her, in the thirty years before the decree. Girls and boys. Every one of them fourteen or fifteen, and every one with that hair."
     li "I told myself it was the curse. That they went home to die. That was the kind way to see it."
     li "But the curse doesn't sign your withdrawal the day before you go, northern boy."
@@ -76,8 +76,8 @@ label s4_1:
         li "{i}(lowering the candle, very slowly){/i} Your sister. The one with the hair."
         tr "My mother had a brooch. It came with her, the night she was brought to us. A gull over a wave."
         li "Then I'm very sorry, young lord. Because I don't think your sister was ever going to live to see this academy."
-    $ note("The archive: sixty years of grey-haired students \"withdrawn to the care of their family\". The margins say \"pale\", \"pale lineage, confirmed\". The Demetive crest, a gull over a wave, again and again.")
-    $ note("Mother kept an enamel brooch that came with Penelope the night she was brought home. A gull over a wave.")
+    $ clue("The archive: sixty years of grey-haired students \"withdrawn to the care of their family\". The margins say \"pale\", \"pale lineage, confirmed\". The Demetive crest, a gull over a wave, again and again.")
+    $ clue("Mother kept an enamel brooch that came with Penelope the night she was brought home. A gull over a wave.")
     th "This isn't a curse. This is a harvest."
     li "I can find more. The older wall goes back two hundred years before it stops making sense. Give me a few nights."
     menu:
@@ -119,16 +119,16 @@ label s4_2:
         li "This isn't a withdrawal. This is a requisition."
         li "For the alchemy masters. Eighty years ago. Ash-ore, bitterroot, acid. In quantities to make binding salts for an army. Signed and approved, with a note: {i}for the lower works.{/i}"
         tr "The lower works?"
+        $ clue("An eighty-year-old requisition for huge quantities of binding salt ingredients, \"for the lower works\". There are no lower works on any plan.")
         li "{i}(squinting){/i} There are no lower works. Not in any plan of the academy I've ever seen."
-        $ note("An eighty-year-old requisition for huge quantities of binding salt ingredients, \"for the lower works\". There are no lower works on any plan.")
     if archive_help == "friends":
         fr "{i}(holding a candle, whispering loudly){/i} Tristan, this is madness. You're digging through dead files for a girl who went home."
         nz "But if he's right, Fredrich? If it were your sister? You have four. Pick one."
         fr "{i}(after a long silence){/i} ...Fine. One night. Then I'm going back to hitting things, where I'm useful."
         "It isn't one night. It's three. Fredrich reads the old Law files. Nozel reads the ledgers, his merchant's eyes flying down columns of numbers faster than any of us."
         nz "Young master. Look. Every year a pale-haired student withdraws, the academy's alchemy budget goes up. A little. Then it comes back down. Like someone's paying for something, once a year."
+        $ clue("Nozel: every year a pale-haired student withdraws, the alchemy budget rises, then falls. \"A delivery charge.\"")
         nz "In my father's business, we call that a delivery charge."
-        $ note("Nozel: every year a pale-haired student withdraws, the alchemy budget rises, then falls. \"A delivery charge.\"")
         "But three students and an old librarian carrying lamps into a forbidden archive three nights running are not quiet. And they are not subtle."
         $ fri += 1
         $ noz += 1
@@ -181,8 +181,8 @@ label s4_2:
         if c_chapter4_4 == 1:
             he "{i}(beaming){/i} I told you. Princes are very good at asking quietly."
         if c_chapter4_4 == 2:
+            $ clue("Helios's list: the Duke of Makerel's household brought three uninspected carriages across the border this year.")
             he "{i}(a small pause, then a warm smile){/i} You're very loyal. Even to people who threatened your friends. That's a rare thing. I hope I'm worth that much to you one day."
-            $ note("Helios's list: the Duke of Makerel's household brought three uninspected carriages across the border this year.")
 
 label s4_3:
     $ location_card("Hollustia Academy, the Headmaster's office", "Afternoon")
@@ -229,7 +229,7 @@ label s4_3:
         hm "And because the kingdom asks us not to pry into private grief. It is not our place. It is not anyone's place."
         hm "Let our Kingdom be Everlasting, Lord Gullielmo. Please. Say it with me."
         th "He isn't hiding anything. He simply cannot imagine asking. That's what this place does to people. It makes not asking feel like love."
-    $ note("The Headmaster prepares withdrawal papers early \"because we have learned exactly when they will be needed\". He believes every word.")
+    $ clue("The Headmaster prepares withdrawal papers early \"because we have learned exactly when they will be needed\". He believes every word.")
     scene bg dorm_room_evening with dissolve
     $ cue_music("northern theme, a single violin")
     "Two days later, two letters arrive from the north on the same afternoon."
@@ -277,8 +277,8 @@ label s4_4:
         "He slides a folded sheet of brown paper across the desk, under a copy of {i}Comportment for the Young Noble{/i}."
         li "The alchemy hall, a hundred and ten years ago, when it was rebuilt after a fire. There's a storeroom at the back. And behind the storeroom, a stair. Going down."
         li "\"To the lower works.\" Bricked over since, the masons' note says."
+        $ clue("The librarian's builder's plan: a hidden stair behind the alchemy storeroom, \"to the lower works\", supposedly bricked over a hundred years ago.")
         li "They say a lot of things."
-        $ note("The librarian's builder's plan: a hidden stair behind the alchemy storeroom, \"to the lower works\", supposedly bricked over a hundred years ago.")
         li "And boy. Burn that the moment you've memorised it. I'm old. I've had my life. You haven't had yours yet."
         menu:
             "\"Come with me. Leave the academy. Go somewhere safe.\"":
@@ -319,7 +319,7 @@ label s4_4:
         $ librarian = "dead"
         $ fear += 2
         $ guilt += 1
-        $ note("The librarian was found dead in the archive, \"troubled by his failing sight\". The Diplomacy professor: \"I did tell you.\"")
+        $ clue("The librarian was found dead in the archive, \"troubled by his failing sight\". The Diplomacy professor: \"I did tell you.\"")
 
 label s4_5:
     $ location_card("Hollustia Academy, Tristan's room", "Night")
@@ -360,7 +360,8 @@ label s4_5:
         th "Except the files go back sixty years. Ester wasn't born. His father was a boy. And Vashford doesn't sign Hollustia's withdrawal notices."
         th "Helios gave me that list. Helios meant well. But a list is only an answer if you've already decided on the question."
     if c_chapter4_8 == 3:
-        th "Someone with keys to the dormitories and the archive and the alchemy hall. Someone who can make the Headmaster prepare the papers early. Someone who can turn a librarian's death into a suicide overnight, and an illiterate porter into a man who writes confessions."
+        th "Someone with keys to the dormitories and the archive and the alchemy hall. Someone who can make the Headmaster prepare the papers early."
+        th "Someone who can turn a librarian's death into a suicide overnight, and an illiterate porter into a man who writes confessions."
         th "The cleaner. The guard. Maybe the Diplomacy professor, with his soldier's hands and his priest's devotion."
         th "And above them, someone I can't see yet. Someone whose seal is a sun."
         th "Not a curse. A machine. And someone is turning the handle."
@@ -417,8 +418,8 @@ label s4_6:
     "At the second bell past midnight, I see it."
     "The cleaner in the grey smock comes out of the east wing carrying a long canvas sack over one shoulder. It's heavy. Heavy enough that even he has to adjust it twice. He walks across the yard to the alchemy hall, unlocks the side door, and goes in."
     "He doesn't come out."
+    $ clue("The cleaner carried a heavy sack into the alchemy hall at the second bell after midnight and never came out. Then the light came up through the grate.")
     "Ten minutes later, the light comes up through the grate again. Pale. Flickering. Like a candle a long way underground."
-    $ note("The cleaner carried a heavy sack into the alchemy hall at the second bell after midnight and never came out. Then the light came up through the grate.")
     if laviene == "accepted":
         scene bg cloister_day with dissolve
         "Laviene finds me in the cloister the next afternoon. She sits beside me on the fountain's edge without being asked, which she has never done in her life."
@@ -426,8 +427,8 @@ label s4_6:
         lv "I don't know what you're going to do, Tristan. I don't want to know."
         lv "But if you're going to do something stupid, do it just after the first bell, while he's walking the east wing. That's the only time the yard is empty."
         tr "Laviene. Thank you."
+        $ clue("Laviene: the alchemy yard is empty just after the first bell after midnight, while the guard walks the east wing.")
         lv "{i}(standing, not looking at me){/i} Don't. If you thank me, I'll have to admit I helped."
-        $ note("Laviene: the alchemy yard is empty just after the first bell after midnight, while the guard walks the east wing.")
         $ lav += 1
     scene bg library_third_floor_day with dissolve
     $ cue_music("library theme")

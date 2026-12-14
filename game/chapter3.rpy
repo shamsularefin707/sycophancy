@@ -115,8 +115,8 @@ label s3_2:
                 "And on the outside of the sill, cut deep into the stone, there are three long gouges. Parallel. Fresh. The width of a big man's fingers apart."
                 "My shoulder burns."
                 th "Three ridges. Shoulder to back. I know exactly what made these."
+                $ clue("Safrene's windowsill: binding salts, the same grey crust I made at the exam. Outside the sill, three fresh claw gouges in the stone, like my scar.")
                 th "No. No. That's insane. It's a monster forest in the north. This is the capital. This is the academy."
-                $ note("Safrene's windowsill: binding salts, the same grey crust I made at the exam. Outside the sill, three fresh claw gouges in the stone, like my scar.")
                 $ fear += 1
                 $ courage += 1
             "Search the desk" if "2" not in inv_chapter3_3:
@@ -125,8 +125,8 @@ label s3_2:
                 "Not scribbles. Runes. The forest-tribe runes the northern trappers use, the ones Felix taught me as a boy, the ones I showed Safrene in the library. She wrote this for me, in the only script in this academy nobody else could read."
                 th "I am grateful to you, Tristan."
                 th "Now I know why we were ruined."
+                $ clue("Scrap on Safrene's desk, in northern forest-tribe runes: \"I am grateful to you, Tristan.\" \"Now I know why we were ruined.\" The runes break off mid-word.")
                 "The cleaners must have looked straight at it and seen nonsense. A desk scrubbed too clean would have looked wrong, so they left the nonsense. After the second line, the runes break off mid-word, as if she was interrupted."
-                $ note("Scrap on Safrene's desk, in northern forest-tribe runes: \"I am grateful to you, Tristan.\" \"Now I know why we were ruined.\" The runes break off mid-word.")
                 if saf >= 5:
                     th "She wrote my name. In the middle of whatever she was working out, she stopped to write my name."
                     "I fold the page into my coat, against my chest, and for a moment I can't breathe for an entirely different reason."
@@ -134,8 +134,8 @@ label s3_2:
                 $ inv_chapter3_3.add("3")
                 "The grey dress, folded. Underneath it, nothing. No letters. No keepsakes. No little leather notebook worn soft at the corners."
                 th "Her mother's book. The names. She had it with her at the festival. She was holding it against her chest."
+                $ clue("Safrene's trunk: her dresses were taken but one was left. Her mother's book of names is gone.")
                 th "If she'd really gone home, she'd have taken her dresses and left the book? No. She'd have left the dresses and taken the book. And someone's taken the book and left the dress."
-                $ note("Safrene's trunk: her dresses were taken but one was left. Her mother's book of names is gone.")
             "Ask the cleaner in the corridor" if "4" not in inv_chapter3_3:
                 $ inv_chapter3_3.add("4")
                 "The cleaner in the grey smock is mopping the corridor outside, slow, even strokes. The same one who carried the wardrobe."
@@ -147,8 +147,8 @@ label s3_2:
                     me "{i}(later, on the stairs, whispering){/i} They were in her room before the first bell. I heard the buckets. Before anyone knew she was gone."
                 if west_route == 2:
                     ru "{i}(later, on the servants' stair){/i} The laundry maid says the cleaners stripped that bed before the first bell. Before the assembly. Before anyone knew."
+                $ clue("Safrene's room was scrubbed before the first bell, before her withdrawal was announced. The cleaner saw me in the west wing.")
                 th "They emptied her room before anyone announced she was gone."
-                $ note("Safrene's room was scrubbed before the first bell, before her withdrawal was announced. The cleaner saw me in the west wing.")
                 $ notice += 1
                 $ susp += 1
             "Leave the room" if "5" not in inv_chapter3_3:
@@ -210,7 +210,7 @@ label s3_3:
         lv "You'll see. In a month, you won't even remember her name."
         th "I'll remember it. I'll remember it every day."
         th "And now I've lied to the only person who's been honest with me about how much she cares."
-    $ note("Laviene: \"Whatever you think you'll find, you won't. And whatever you find, you'll wish you hadn't.\" The same thing the Diplomacy professor said.")
+    $ clue("Laviene: \"Whatever you think you'll find, you won't. And whatever you find, you'll wish you hadn't.\" The same thing the Diplomacy professor said.")
 
 label s3_4:
     $ location_card("Hollustia Academy, the library window seat", "The next afternoon")
@@ -286,7 +286,7 @@ label s3_4:
         he "{i}(beaming){/i} Good. Good. I'll start asking quietly. Princes are very good at asking quietly. Nobody ever refuses us."
     if c_chapter3_6 == 2:
         he "{i}(a little hurt, hiding it well){/i} Of course. You're from the north. You manage everything on your own. I'll be here anyway, if you change your mind."
-    $ note("Helios suggested Ester de Makerel, unprompted. \"He's the one who promised she'd regret it.\"")
+    $ clue("Helios suggested Ester de Makerel, unprompted. \"He's the one who promised she'd regret it.\"")
     "On the way down the stairs, I pass the front desk. The old librarian is squinting at the empty space beside his elbow where the tea usually sits."
     li "Northern boy. Still no tea. Still no Lady Demetive."
     li "Forty years I've worked here. You know how many of students like her have \"withdrawn\"?"
@@ -307,7 +307,7 @@ label s3_5:
         th "The guard went to Makerel's locker an hour before anyone told him to search it. My maid saw. L."
         $ lav += 1
         $ notice += 1
-        $ note("Laviene's note: the guard went to Ester's locker an hour before anyone ordered a search.")
+        $ clue("Laviene's note: the guard went to Ester's locker an hour before anyone ordered a search.")
     if laviene == "avoided":
         "Laviene is already in the room, sitting on the bench along the wall. When the Headmaster asks who saw Lord Gullielmo in the west wing on the night after the withdrawal, she raises her hand without looking at me."
         lv "I did, Headmaster. On the stairs. Shortly before the tenth bell."
@@ -324,17 +324,17 @@ label s3_5:
     "The Headmaster turns to the guard standing by the door. The same broad, quiet guard from the dormitory gate."
     hm "You found it?"
     gu "Found it myself, Headmaster. Folded neat at the back of his locker, under his riding gloves."
+    $ clue("The guard who \"found\" the ribbon was on duty at the dormitory gate on festival night.")
     th "That guard. The one at the dormitory gate on festival night. The one who stepped between me and Safrene and said, \"I'll see her to the door. That's my duty.\""
-    $ note("The guard who \"found\" the ribbon was on duty at the dormitory gate on festival night.")
     "The ribbon lies on the table in front of the Headmaster. Pale blue silk."
     "I look at it for a long moment."
     "It's been pressed flat. Perfectly flat, like it's been ironed. And it's bone dry, and clean, and bright."
     th "It rained that night. It rained from midnight until dawn. She walked back through it. I watched the ribbon go dark and wet against her hair."
     th "Silk that's been soaked and left folded in a locker for four days doesn't look like that. It puckers. It stains. It smells."
+    $ clue("The ribbon in Ester's locker is dry, pressed and clean, though Safrene wore it in the rain that night.")
     th "Someone dried it. Someone pressed it. Someone put it there afterwards."
-    $ note("The ribbon in Ester's locker is dry, pressed and clean, though Safrene wore it in the rain that night.")
+    $ clue("Fredrich: Ester spent festival night in the duelling hall, losing to him until dawn.")
     fr "{i}(from the witness bench, under his breath, to me){/i} He's not lying about the duelling hall. He lost to me until dawn. Badly. Eleven bouts. I've got the bruises to prove it."
-    $ note("Fredrich: Ester spent festival night in the duelling hall, losing to him until dawn.")
     hm "Lord Gullielmo. You were seen with the girl more than anyone. Have you anything to add?"
     th "Think. What does the ribbon really tell me?"
     th "And what happens to whoever I point at?"
@@ -404,8 +404,8 @@ label s3_6:
         th "A sun. The seal on the loans that ruined the Demetive family was a sun."
         th "The royal house."
         es "I don't know what she was looking for. But I know what she found frightened her. She thanked me as if I'd told her someone had died."
+        $ clue("Ester: Safrene asked him whether any bank used a sun with rays for a seal. In Vashford and Aionia alike, the sun belongs to the royal house.")
         es "If you ever need to leave this kingdom in a hurry, Gullielmo, write to the house of Makerel. I'll remember your face. That was a threat once. Now it isn't."
-        $ note("Ester: Safrene asked him whether any bank used a sun with rays for a seal. In Vashford and Aionia alike, the sun belongs to the royal house.")
         $ ester_debt = True
     if ester_pick == 1:
         "Ester is gone within the week. A carriage in Vashford grey waits at the main gate one morning, and he climbs into it without looking back. The other imperial students watch him go in silence."
