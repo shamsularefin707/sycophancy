@@ -226,7 +226,7 @@ screen nb_spread(entries, spread, writing_index=-1, hide_index=-1):
                     spacing 18
                     text ("No. %d" % (i + 1)) font NB_FONT size 30 color NB_INK_DIM
                     if nb_is_clue(entries[i]):
-                        text _("\u2726 clue") font NB_FONT size 28 color "#8a2f2a"
+                        text _("{font=DejaVuSans.ttf}\u2726{/font} clue") font NB_FONT size 28 color "#8a2f2a"
                     else:
                         text _("note") font NB_FONT size 28 color NB_INK_DIM
                 if i == writing_index:
