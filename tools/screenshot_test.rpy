@@ -13,9 +13,14 @@ init python:
         with open(os.path.join(SYC_SCREENS or "/tmp", "log.txt"), "a") as f:
             f.write(msg + "\n")
 
+## Sits above modal screens, so its timer still fires.
+screen syc_timer(wait):
+    zorder 10000
+    timer wait action Return()
+
 label syc_shot(name, wait=0.8):
     $ syc_log("pause " + name)
-    $ renpy.pause(wait, hard=True)
+    call screen syc_timer(wait)
     $ syc_log("shot " + name)
     $ renpy.screenshot(os.path.join(SYC_SCREENS, name + ".png"))
     $ syc_log("done " + name)
@@ -36,8 +41,7 @@ label syc_screens:
     python:
         for f in ("happy", "pout", "neutral", "smug"):
             renpy.get_screen("main_menu").scope["face"] = f
-            renpy.restart_interaction()
-            renpy.pause(0.6, hard=True)
+            renpy.call_screen("syc_timer", wait=0.6)
             renpy.screenshot(os.path.join(SYC_SCREENS, "04_menu_%s.png" % f))
     hide screen main_menu
 
