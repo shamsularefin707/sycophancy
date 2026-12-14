@@ -178,7 +178,7 @@ transform menu_drift:
 ## Full body stands in the trees; a hovered button swaps in that face (bust).
 transform menu_penny_pos(face):
     subpixel True
-    xanchor 0.5 yanchor 1.0 xpos 0.76
+    xanchor 0.5 yanchor 1.0 xpos (0.70 if face == "happy" else 0.76)
     ypos (1.06 if face == "full" else 1.02)
     zoom (0.6 if face == "full" else 0.5)
     on show:
