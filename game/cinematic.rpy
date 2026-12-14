@@ -12,6 +12,9 @@ init python:
     renpy.music.register_channel("insects", mixer="sfx", loop=True)
     ## A second one-shot channel so a roar and a hit can overlap.
     renpy.music.register_channel("sfx2", mixer="sfx", loop=False)
+    ## Tristan's body: looping heartbeat and breathing.
+    renpy.music.register_channel("heart", mixer="sfx", loop=True)
+    renpy.music.register_channel("breath", mixer="sfx", loop=True)
 
 define audio.pro_forest_bgm = "audio/bgm/forest_road.ogg"
 define audio.pro_lullaby_slowed = "audio/bgm/lullaby_slowed.ogg"
@@ -21,6 +24,14 @@ define audio.pro_window_knock = "audio/sfx/window_knock.ogg"
 define audio.pro_horse_screech = "audio/sfx/horse_screech.ogg"
 define audio.pro_monster_roar = "audio/sfx/monster_roar.ogg"
 define audio.pro_carriage_hit = "audio/sfx/carriage_hit.ogg"
+define audio.pro_heartbeat = "audio/sfx/heartbeat.ogg"
+define audio.pro_heavy_breathing = "audio/sfx/heavy_breathing.ogg"
+define audio.pro_scream = "audio/sfx/tristan_scream.ogg"
+define audio.pro_after_nightmare = "audio/bgm/after_nightmare.ogg"
+## Title screen. menu_music.ogg is kept out of the public repo (its licence
+## forbids redistribution in open-source projects); without it the title
+## screen falls back to the forest road theme.
+define audio.menu_music = "audio/bgm/menu_music.ogg"
 
 ################################################################################
 ## Art
@@ -31,6 +42,7 @@ define audio.pro_carriage_hit = "audio/sfx/carriage_hit.ogg"
 image bg pro_forest_road = "images/prologue/forest_road.png"
 image bg pro_forest_carriage = "images/prologue/forest_road_carriage.png"
 image bg pro_forest_nightmare = "images/prologue/forest_nightmare.png"
+image bg pro_ceiling = "images/prologue/ceiling.png"
 
 image penny neutral = "images/prologue/penny_bust_neutral.png"
 image penny pouting = "images/prologue/penny_bust_pouting.png"
@@ -203,6 +215,37 @@ transform cam_nightmare_blur:
 transform cam_nightmare_held:
     xalign 0.5 yalign 0.5 zoom 1.1 blur 12
     matrixcolor GRADE_NIGHTMARE * BrightnessMatrix(-0.04)
+
+## Waking: the ceiling swims into focus, still shaking a little.
+transform ceiling_wake:
+    subpixel True
+    xalign 0.5 yalign 0.5 zoom 1.2 blur 14 matrixcolor BrightnessMatrix(-0.2)
+    ease 3.5 blur 0 zoom 1.08 matrixcolor BrightnessMatrix(0.0)
+    block:
+        ease 1.1 yoffset -4
+        ease 1.1 yoffset 3
+        repeat
+
+## Counting: the eye travels along the beams.
+transform ceiling_count_a:
+    subpixel True
+    yoffset 0 blur 0 matrixcolor BrightnessMatrix(0.0)
+    xalign 0.5 yalign 0.5 zoom 1.08
+    ease 1.0 zoom 1.35 xalign 0.0
+    ease 6.0 xalign 0.5
+
+transform ceiling_count_b:
+    subpixel True
+    yoffset 0 blur 0 matrixcolor BrightnessMatrix(0.0)
+    xalign 0.5 yalign 0.5 zoom 1.35
+    ease 6.0 xalign 1.0
+
+## Still.
+transform ceiling_rest:
+    subpixel True
+    yoffset 0 blur 0 matrixcolor BrightnessMatrix(0.0)
+    xalign 1.0 yalign 0.5 zoom 1.35
+    ease 6.0 zoom 1.05 xalign 0.5
 
 ################################################################################
 ## Sprite placement

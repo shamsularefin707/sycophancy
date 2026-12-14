@@ -113,7 +113,8 @@ label s4_2:
     $ show_day("Day 40 to Day 42")
     if careful:
         "Three nights in a row, I slip in at a quarter past nine. Twice, then once, then twice."
-        "The librarian reads me the margins in his creaking voice, the glass pressed so close to the paper his nose almost touches it. I memorise. I don't write anything down until I'm back in my room with the shutters closed, and then I write it in a cipher Felix taught me when I was eight, for passing notes during sermons."
+        "The librarian reads me the margins in his creaking voice, the glass pressed so close to the paper his nose almost touches it. I memorise."
+        "I don't write anything down until I'm back in my room with the shutters closed, and then I write it in a cipher Felix taught me when I was eight, for passing notes during sermons."
         "On the third night, he finds something different."
         li "This isn't a withdrawal. This is a requisition."
         li "For the alchemy masters. Eighty years ago. Ash-ore, bitterroot, acid. In quantities to make binding salts for an army. Signed and approved, with a note: {i}for the lower works.{/i}"

@@ -127,7 +127,8 @@ label s2_3:
     pd "That is all it is. Everything else is etiquette."
     "He lets that sit for a while."
     pd "You will be taught many great names in this academy. Generals. Ministers. Poets. Forget most of them. Keep one."
-    pd "King Arthur von Aionia did not rule this kingdom. He held it, the way a father holds a child. When the border burned, he went himself. When the harvest failed, he fed it from his own stores. When it needed to be cruel to survive, he was cruel, and he carried that cruelty alone so that his people never had to."
+    pd "King Arthur von Aionia did not rule this kingdom. He held it, the way a father holds a child. When the border burned, he went himself."
+    pd "When the harvest failed, he fed it from his own stores. When it needed to be cruel to survive, he was cruel, and he carried that cruelty alone so that his people never had to."
     "His voice drops, softens, until it is almost tender. His eyes shine."
     pd "There has never been another like him. There never will be."
     "Around me, students take notes. Nobody looks up."
@@ -267,13 +268,15 @@ label s2_5:
         fr "Good. Fear's honest. Now fight honestly."
     if fred_bout == "won" or fred_bout == "close":
         fr "{i}(grinning){/i} Rematch! I've been practising not dropping my shoulder. I've been practising so hard I dropped the other one instead."
-    "We fight until our arms shake. Somewhere in the second hour, Fredrich stops being a stranger and starts being something like a friend. He talks the whole time: about his father's vineyards, his four sisters, the time he fell off a roof trying to impress a baker's daughter, his firm belief that alchemy is a conspiracy against people with large hands."
+    "We fight until our arms shake. Somewhere in the second hour, Fredrich stops being a stranger and starts being something like a friend."
+    "He talks the whole time: about his father's vineyards, his four sisters, the time he fell off a roof trying to impress a baker's daughter, his firm belief that alchemy is a conspiracy against people with large hands."
     fr "You don't talk much, Gullielmo."
     tr "You talk enough for both of us."
     fr "That's what my sisters say. They mean it as an insult. I take it as a job."
     scene bg dining_hall_day with dissolve
     $ cue_sfx("hall noise")
-    "At supper, Nozel slides onto the bench beside me, even though merit students aren't supposed to sit in the middle tables. Nobody stops him. Nozel has a gift for being somewhere he isn't supposed to be with such confidence that people assume he's been invited."
+    "At supper, Nozel slides onto the bench beside me, even though merit students aren't supposed to sit in the middle tables."
+    "Nobody stops him. Nozel has a gift for being somewhere he isn't supposed to be with such confidence that people assume he's been invited."
     nz "Young master. Gossip. Fresh. Still warm."
     tr "Who did you steal it from?"
     nz "A laundry girl, a stable boy, and a fourth-year who owes my father money for boots. Listen."
@@ -606,7 +609,8 @@ label s2_10:
     $ cue_sfx("laughter, music, fireworks far off over the city")
     $ show_day("Day 30")
     "For one night a year, Hollustia forgets to be Hollustia."
-    "Lanterns hang from every arch, paper ones in red and gold. The great hall doors stand open, and music spills out across the courtyard. There are tables of roast chestnuts, honey cakes, and a cider the prefects are pretending is weaker than it is. Nobody recites the motto. Nobody rings a bell."
+    "Lanterns hang from every arch, paper ones in red and gold. The great hall doors stand open, and music spills out across the courtyard."
+    "There are tables of roast chestnuts, honey cakes, and a cider the prefects are pretending is weaker than it is. Nobody recites the motto. Nobody rings a bell."
     "Nozel has somehow ended up running a lantern stall."
     nz "Young master! Lanterns! Write a wish on it and it goes up to King Arthur! Two coppers, or one if you're a friend, or three if you're Makerel."
     tr "Where did you get all these?"

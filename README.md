@@ -91,3 +91,6 @@ Engine: [Ren'Py](https://www.renpy.org/).
 Prologue music: Skye Ash (SKYETUNES 2015); the nightmare plays a slowed, detuned version of the same track.
 "Bloodsplatter FX Pack" © 2020 Mia Rosado (BlueRoseSonata), [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) — https://bluerosesonata.itch.io/free-blood-splatter-cgsfx
 Dynamic Glitch & RGB Split Shader by [GRIMUMU](https://grimumu.itch.io/).
+"Calamity" by Alisha Penny (Creative Commons Collection 2015) plays when Tristan wakes in the Prologue.
+Title-screen music "Piano Instrumental 6" by AlkaKrab is not in this repository: its licence does not allow redistribution in open-source projects. Builds without it play the forest road theme on the title screen.
+Fonts added for the dialogue, names and notebook: Crimson Text, IM Fell English SC, Kalam (SIL Open Font License).

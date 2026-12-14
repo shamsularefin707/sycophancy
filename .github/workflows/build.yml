@@ -240,6 +240,19 @@ jobs:
           ls "$RUNNER_TEMP/shots" | head
           cd "$RUNNER_TEMP/shots" && zip -q "$RUNNER_TEMP/logs/prologue-shots.zip" *.png
 
+      - name: UI screenshots
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          set -eo pipefail
+          cp tools/screenshot_test.rpy game/
+          mkdir -p "$RUNNER_TEMP/ui"
+          SYC_SCREENS="$RUNNER_TEMP/ui" SDL_AUDIODRIVER=dummy timeout 240 \
+            xvfb-run -a -s "-screen 0 1280x720x24" "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" 2>&1 | tail -20 || true
+          rm -f game/screenshot_test.rpy game/screenshot_test.rpyc
+          ls "$RUNNER_TEMP/ui"
+          cd "$RUNNER_TEMP/ui" && zip -q "$RUNNER_TEMP/logs/ui-shots.zip" *.png
+
       - name: Publish build logs
         if: always()
         env:
@@ -249,4 +262,4 @@ jobs:
           for f in *.txt; do tail -c 900000 "$f" > "tail-$f"; done
           gh release delete ci-logs --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create ci-logs -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
-            --title "CI logs (build ${{ github.run_number }})" --notes "Logs from the latest build, for debugging." tail-*.txt $(ls prologue-shots.zip 2>/dev/null)
+            --title "CI logs (build ${{ github.run_number }})" --notes "Logs from the latest build, for debugging." tail-*.txt $(ls prologue-shots.zip ui-shots.zip 2>/dev/null)

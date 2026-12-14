@@ -17,7 +17,8 @@ define C_ACCENT = "#c9a24a"
 define C_HOVER = "#f2d98a"
 
 define F_TITLE = "fonts/Cinzel.ttf"
-define F_BODY = "fonts/Spectral-Regular.ttf"
+define F_BODY = "fonts/CrimsonText-Regular.ttf"
+define F_NAME = "fonts/IMFellEnglishSC.ttf"
 
 init python:
     style.default.font = F_BODY
@@ -27,6 +28,9 @@ init python:
     config.font_replacement_map["fonts/Spectral-Regular.ttf", False, True] = ("fonts/Spectral-Italic.ttf", False, False)
     config.font_replacement_map["fonts/Spectral-Regular.ttf", True, False] = ("fonts/Spectral-SemiBold.ttf", False, False)
     config.font_replacement_map["fonts/Spectral-Regular.ttf", True, True] = ("fonts/Spectral-SemiBoldItalic.ttf", False, False)
+    config.font_replacement_map["fonts/CrimsonText-Regular.ttf", False, True] = ("fonts/CrimsonText-Italic.ttf", False, False)
+    config.font_replacement_map["fonts/CrimsonText-Regular.ttf", True, False] = ("fonts/CrimsonText-SemiBold.ttf", False, False)
+    config.font_replacement_map["fonts/CrimsonText-Regular.ttf", True, True] = ("fonts/CrimsonText-SemiBoldItalic.ttf", False, False)
 
 ################################################################################
 ## Say
@@ -52,16 +56,17 @@ style window:
 
 style say_window is window
 style say_label:
-    font F_TITLE
-    size 25
+    font F_NAME
+    size 30
     color C_ACCENT
     xpos 150
-    ypos 18
+    ypos 14
 style say_dialogue:
+    font F_BODY
     xpos 150
     xsize 980
-    ypos 58
-    size 25
+    ypos 56
+    size 28
     line_spacing 4
     adjust_spacing False
 
@@ -155,47 +160,82 @@ style quick_hbox:
 ## Main menu & navigation
 ################################################################################
 
-image title_tree = Fixed(
-    Solid("#07050a"),
-    Transform(Solid("#1a0f1f"), ysize=360, yalign=1.0),
-    xysize=(1280, 720))
+## Title screen: the forest, Penny, and her face follows the buttons.
+image menu_bg = Transform("images/prologue/forest_nightmare.png", matrixcolor=TintMatrix("#c4cdf0") * SaturationMatrix(0.8) * BrightnessMatrix(-0.05))
+image menu_penny_full = "images/menu/penny_full.png"
+image menu_penny_happy = "images/prologue/penny_bust_smiling.png"
+image menu_penny_pout = "images/prologue/penny_bust_pouting.png"
+image menu_penny_neutral = "images/prologue/penny_bust_neutral.png"
+image menu_penny_smug = "images/prologue/penny_bust_smug.png"
+
+transform menu_drift:
+    subpixel True
+    xalign 0.0 yalign 0.5
+    linear 45.0 xalign 1.0
+    linear 45.0 xalign 0.0
+    repeat
+
+## Full body stands in the trees; a hovered button swaps in that face (bust).
+transform menu_penny_pos(face):
+    subpixel True
+    xanchor 0.5 yanchor 1.0 xpos 0.76
+    ypos (1.06 if face == "full" else 1.04)
+    zoom (0.6 if face == "full" else 0.62)
+    on show:
+        alpha 0.0
+        linear 0.25 alpha 1.0
+    on hide:
+        linear 0.2 alpha 0.0
 
 screen main_menu():
     tag menu
+    default face = "full"
 
-    add "title_tree"
-    add Transform(Text("❦", size=400, color="#2a1a2e", font="DejaVuSans.ttf"), xalign=0.82, yalign=0.6)
+    add "menu_bg" at menu_drift
+    add "vignette_cine"
+    add "film_grain" alpha 0.04
+    showif face == "full":
+        add "menu_penny_full" at menu_penny_pos("full")
+    showif face == "happy":
+        add "menu_penny_happy" at menu_penny_pos("happy")
+    showif face == "pout":
+        add "menu_penny_pout" at menu_penny_pos("pout")
+    showif face == "neutral":
+        add "menu_penny_neutral" at menu_penny_pos("neutral")
+    showif face == "smug":
+        add "menu_penny_smug" at menu_penny_pos("smug")
 
     vbox:
         xpos 90
-        ypos 120
+        ypos 110
         spacing 4
-        text "PSYCOFANCY" font F_TITLE size 78 color C_TEXT
-        text _("Part One · The Academy") font "fonts/Spectral-Italic.ttf" size 28 color C_DIM
-        text _("“Let our Kingdom be Everlasting. Let our Love for her be Immortal.”") font "fonts/Spectral-Italic.ttf" size 20 color "#6d5a74" ypos 16
+        text "PSYCOFANCY" font F_TITLE size 78 color C_TEXT outlines [(3, "#00000088", 0, 0)]
+        text _("A very happy dystopia") font "fonts/CrimsonText-Italic.ttf" size 30 color "#c3b5cc" outlines [(2, "#00000088", 0, 0)]
 
     vbox:
         style_prefix "mainnav"
         xpos 90
-        ypos 380
-        spacing 6
-        textbutton _("Begin") action Start()
-        textbutton _("Continue") action ShowMenu("load")
+        ypos 330
+        spacing 4
+        textbutton _("Begin") action Start() hovered SetScreenVariable("face", "happy") unhovered SetScreenVariable("face", "full")
+        textbutton _("Continue") action ShowMenu("load") hovered SetScreenVariable("face", "happy") unhovered SetScreenVariable("face", "full")
+        textbutton _("Notebook") action ShowMenu("notebook") hovered SetScreenVariable("face", "smug") unhovered SetScreenVariable("face", "full")
+        textbutton _("Settings") action ShowMenu("preferences") hovered SetScreenVariable("face", "neutral") unhovered SetScreenVariable("face", "full")
         textbutton _("Endings") action ShowMenu("endings")
-        textbutton _("Preferences") action ShowMenu("preferences")
         textbutton _("About") action ShowMenu("about")
         if renpy.variant("pc") or renpy.variant("web"):
-            textbutton _("Quit") action Quit(confirm=False)
+            textbutton _("Quit") action Quit(confirm=False) hovered SetScreenVariable("face", "pout") unhovered SetScreenVariable("face", "full")
 
-    text "v[config.version] · playtest build" size 16 color "#4d4054" xalign 0.98 yalign 0.98
+    text "v[config.version] · playtest build" size 16 color "#6d6075" xalign 0.02 yalign 0.98
 
 style mainnav_button:
     padding (0, 4)
 style mainnav_button_text:
     font F_TITLE
     size 30
-    color "#b3a3ba"
+    color "#c8b9cf"
     hover_color C_HOVER
+    outlines [(2, "#00000099", 0, 0)]
 
 screen navigation():
     vbox:
@@ -210,7 +250,7 @@ screen navigation():
             textbutton _("Notebook") action ShowMenu("notebook")
             textbutton _("Save") action ShowMenu("save")
         textbutton _("Load") action ShowMenu("load")
-        textbutton _("Preferences") action ShowMenu("preferences")
+        textbutton _("Settings") action ShowMenu("preferences")
         textbutton _("Endings") action ShowMenu("endings")
         textbutton _("About") action ShowMenu("about")
         if not main_menu:
@@ -309,7 +349,7 @@ style slot_button:
 
 screen preferences():
     tag menu
-    use game_menu(_("Preferences")):
+    use game_menu(_("Settings")):
         vbox:
             spacing 22
             hbox:
@@ -399,25 +439,6 @@ define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art", "i", "b" }
 ## Notebook and endings
 ################################################################################
 
-screen notebook():
-    tag menu
-    use game_menu(_("Notebook")):
-        viewport:
-            scrollbars "vertical"
-            mousewheel True
-            draggable True
-            vbox:
-                spacing 16
-                if current_day:
-                    text current_day font F_TITLE size 20 color C_DIM
-                if not notebook:
-                    text _("Nothing written down yet.") color C_DIM
-                for i, n in enumerate(notebook):
-                    hbox:
-                        spacing 14
-                        text str(i + 1) + "." font F_TITLE size 20 color C_ACCENT min_width 42
-                        text n size 22 xsize 820
-
 screen endings():
     tag menu
     use game_menu(_("Endings")):
@@ -447,17 +468,38 @@ screen about():
 ## Content warning and Part 1 summary
 ################################################################################
 
+## First screen on every launch.
+screen art_notice():
+    modal True
+    add Solid("#000")
+    text _("The arts used here are neither artificial,\nnor is the artist intelligent."):
+        font "fonts/CrimsonText-Italic.ttf" size 38 color "#e6dccb"
+        text_align 0.5 xalign 0.5 yalign 0.47 line_spacing 10
+        at splash_text
+    key "dismiss" action Return()
+    timer 5.0 action Return()
+
+## Second screen: the content warning.
 screen content_warning():
     modal True
     add Solid("#000")
     vbox:
-        align (0.5, 0.45)
-        spacing 26
-        xsize 900
-        text _("Content warning") font F_TITLE size 40 color C_ACCENT xalign 0.5
-        text _("This story contains child death and disappearance, body horror, blood, and depictions of panic attacks.") size 26 text_align 0.5 xalign 0.5
+        align (0.5, 0.46)
+        spacing 28
+        xsize 920
+        at splash_text
+        text _("Content warning") font F_TITLE size 42 color C_ACCENT xalign 0.5
+        text _("Psycofancy is a horror story. It contains body horror, blood and gore, the death and disappearance of a child, and depictions of panic attacks and nightmares.") size 28 text_align 0.5 xalign 0.5
+        text _("Player discretion is advised.") font "fonts/CrimsonText-Italic.ttf" size 26 color "#c3b5cc" xalign 0.5
         text _("Click or tap to continue.") size 20 color C_DIM xalign 0.5
     key "dismiss" action Return()
+
+transform splash_text:
+    on show:
+        alpha 0.0
+        linear 1.2 alpha 1.0
+    on hide:
+        linear 0.8 alpha 0.0
 
 screen part_summary():
     modal True

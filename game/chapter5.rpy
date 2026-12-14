@@ -34,7 +34,8 @@ label s5_1:
     "The first bell after midnight. Out of the window, the guard's lantern starts down the east wing, as Laviene said it would. The alchemy yard is empty."
     $ cue_sfx("a latch, soft footsteps on cobbles")
     "The side door of the alchemy hall isn't locked. Of course it isn't. The cleaner went in through it two nights ago and nobody came out."
-    "Inside, the hall at midnight smells of copper and old smoke. Benches, burners, racks of glass, all silver-grey in the moonlight from the high windows. The bench where I made binding salts for the entrance exam is the third on the left. Someone has left a flask on it, half full."
+    "Inside, the hall at midnight smells of copper and old smoke. Benches, burners, racks of glass, all silver-grey in the moonlight from the high windows."
+    "The bench where I made binding salts for the entrance exam is the third on the left. Someone has left a flask on it, half full."
     "The storeroom is at the back. Shelves of reagents floor to ceiling. Ash-ore, bitterroot, acid, all in jars with brass lids."
     "And on the floor by the far wall, in a neat curved arc, a fine grey crust. Binding salts. Swept, but not well enough."
     th "As if something heavy swings open there. Again and again."
@@ -474,7 +475,8 @@ label s5_6:
     $ cue_music("Part 1 closing theme, Safrene's melody and the music box together")
     "I don't go back down."
     "It's the hardest thing I've ever not done."
-    "Instead I take a clean notebook and write it all out, from the beginning, in forest-tribe runes. The forest road. Felix's monster that chose. The Pale Curse that only takes the unguarded. The archive. The ages. The decree. The margins. The ribbon. The roots. The ledger. {i}Gullielmo, P. Northern road. Received.{/i}"
+    "Instead I take a clean notebook and write it all out, from the beginning, in forest-tribe runes. The forest road. Felix's monster that chose."
+    "The Pale Curse that only takes the unguarded. The archive. The ages. The decree. The margins. The ribbon. The roots. The ledger. {i}Gullielmo, P. Northern road. Received.{/i}"
     if took_seal:
         "And at the end, the sun. I hold the document over the candle for a long time, then put it away still sealed. {i}Not yet. Not until I know whose hand pressed it.{/i}"
     if took_book:

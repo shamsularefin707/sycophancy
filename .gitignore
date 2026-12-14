@@ -12,3 +12,4 @@ tools/__pycache__/
 dists/
 *-dists/
 .android.json
+game/audio/bgm/menu_music.ogg

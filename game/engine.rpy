@@ -55,16 +55,12 @@ init python:
             Text("[[ CG: " + _pretty(name) + " ]", font="fonts/Cinzel.ttf", size=34, color="#8a6f86", xalign=0.5, yalign=0.42),
             xysize=(1280, 720))
 
-    def note(text):
-        if text not in notebook:
-            notebook.append(text)
-        renpy.notify(_("Notebook updated"))
-
     def show_day(text):
         store.current_day = text
         renpy.show_screen("day_card", text=text)
 
     def location_card(place, time):
+        store.current_place = place
         renpy.show_screen("location_card", place=place, time=time)
 
     def cue_music(text):
@@ -157,6 +153,7 @@ screen big_card(title, subtitle=""):
 
 label chapter_card(title):
     $ parts = title.split(":", 1)
+    $ current_chapter = parts[0].strip()
     window hide
     scene black with fade
     call screen big_card(parts[0].strip(), parts[1].strip() if len(parts) > 1 else "")

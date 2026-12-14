@@ -48,7 +48,8 @@ label s3_1:
         tr "I really believed her."
         fr "{i}(after a long moment){/i} That's worse, isn't it."
     if c_chapter3_1 == 2:
-        me "{i}(barely moving her lips){/i} Dozens. Every year. From the preparatory schools, mostly, the little academies that ready children for Hollustia. Almost never from here. Always the same words. \"Withdrawn to the family's care.\" Father says it's a mercy, letting them die at home."
+        me "{i}(barely moving her lips){/i} Dozens. Every year. From the preparatory schools, mostly, the little academies that ready children for Hollustia."
+        me "Almost never from here. Always the same words. \"Withdrawn to the family's care.\" Father says it's a mercy, letting them die at home."
         me "Please don't make me say any more at breakfast."
     if c_chapter3_1 == 3:
         "I finish my bread. It tastes like the paper the Headmaster didn't read from."
@@ -97,7 +98,8 @@ label s3_2:
     scene bg safrene_room_evening with dissolve
     $ cue_music("almost silent, the ticking clock")
     "The door isn't locked."
-    "The room is too clean. Bare mattress, stripped to the ticking. Empty shelves. No books, though she had six open at once in the library every afternoon. The wardrobe stands open and empty. Her trunk sits at the foot of the bed with its lid up and nothing inside it but a folded grey dress."
+    "The room is too clean. Bare mattress, stripped to the ticking. Empty shelves. No books, though she had six open at once in the library every afternoon."
+    "The wardrobe stands open and empty. Her trunk sits at the foot of the bed with its lid up and nothing inside it but a folded grey dress."
     "The whole room smells of soap. Strong soap. The kind used for scrubbing floors."
     th "Someone has already been here. Someone careful."
     $ inv_chapter3_3 = set()
@@ -264,7 +266,8 @@ label s3_4:
         th "Everyone keeps saying Makerel. Nozel. The whole dining hall. And now Helios."
     if c_chapter3_5 == 3:
         he "{i}(gently){/i} Of course."
-        "And he does. He talks about the history of the window that doesn't close, which, he says, has been broken for two hundred years because a dean once stuck his head out of it to shout at a student and got stuck. He talks about the wine of Fenolia and the salt of Lunaris and the bears of the north. He talks until the light goes amber."
+        "And he does. He talks about the history of the window that doesn't close, which, he says, has been broken for two hundred years because a dean once stuck his head out of it to shout at a student and got stuck."
+        "He talks about the wine of Fenolia and the salt of Lunaris and the bears of the north. He talks until the light goes amber."
         "It helps. It helps more than I want it to."
         "As I'm leaving, he says, almost as an afterthought:"
         he "If you do want to know what happened to her, I'd start with Makerel. I'm only saying. He's the one who promised she'd regret it."

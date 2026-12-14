@@ -14,6 +14,7 @@ Script conventions understood (see the Overview tab of the script doc):
   **INVESTIGATE** / **FREE-TIME CHOICE**   pick-several loop
   If N: / If cond: / Otherwise: / All paths continue:   branching
 """
+from split_lines import split_rpy
 import re, sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 from patches import PATCHES
@@ -510,6 +511,8 @@ def main(src_dir, game_dir):
     for idx, (key, lbl, title) in enumerate(CHAPTERS):
         nxt = CHAPTERS[idx + 1][1] if idx + 1 < len(CHAPTERS) else "part1_end"
         rpy = convert(texts[key], lbl, title, nxt)
+        # Lines too long for one textbox become two (tools/split_lines.py).
+        rpy, _ = split_rpy(rpy)
         out = os.path.join(game_dir, f"{lbl}.rpy")
         # A chapter that has been staged by hand (the Prologue) says HAND-BUILT
         # in its first line; leave it alone.

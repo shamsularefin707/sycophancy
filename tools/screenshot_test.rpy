@@ -1,37 +1,63 @@
+## UI screenshots for checking the look without playing.
+## Copy into game/, run with SYC_SCREENS=<folder>, then delete it again.
+## CI does this in the "UI screenshots" step.
+
 init 999 python:
     import os
-    SYC_SCREENS = bool(os.environ.get("SYC_SCREENS"))
-
-label syc_shot(name):
-    $ renpy.pause(0.6, hard=True)
-    $ renpy.screenshot("/tmp/shot_%s.png" % name)
-    return
-
-label splashscreen:
+    SYC_SCREENS = os.environ.get("SYC_SCREENS")
     if SYC_SCREENS:
-        $ notebook[:] = ["The forest night. The monster struck me, ignored me, and took only Penelope.", "Safrene's windowsill: binding salts."]
-        $ persistent.endings.add("Framed")
-        scene bg forest_road_night
-        $ location_card("The northern monster forest", "Night")
-        $ show_day("Day 32")
-        $ cue_music("the music-box lullaby, slowed")
-        $ fx("Stay with me, little lord. {i}(through the glass){/i} Look at me. Look at my face. You're going to live, do you hear me? You're going to live.", interact=False)
-        call syc_shot("say")
-        $ th("Why her and not me? It hit me. It had me. And if not me, why not both of us?", interact=False)
-        call syc_shot("thought")
-        $ renpy.show_screen("choice", items=[renpy.ui.ChoiceReturn("a", 1, {}), renpy.ui.ChoiceReturn("b", 2, {})]) if False else None
-        scene bg facility_deep_cage
-        show cg chimera_penelope
-        call syc_shot("cg")
-        hide cg
-        python:
-            for s in ["main_menu", "save", "preferences", "notebook", "endings", "history", "about", "content_warning", "part_summary", "big_card"]:
-                if s == "big_card":
-                    renpy.show_screen(s, title="Chapter 3", subtitle="The Empty Seat")
-                else:
-                    renpy.show_screen(s)
-                renpy.pause(0.6, hard=True)
-                renpy.screenshot("/tmp/shot_%s.png" % s)
-                renpy.hide_screen(s)
-        $ renpy.quit()
+        _test_start = "syc_screens"
+
+label syc_shot(name, wait=0.8):
+    $ renpy.pause(wait, hard=True)
+    $ renpy.screenshot(os.path.join(SYC_SCREENS, name + ".png"))
     return
+
+label syc_screens:
+    scene black
+    show screen art_notice
+    call syc_shot("01_art_notice", 1.6)
+    hide screen art_notice
+    show screen content_warning
+    call syc_shot("02_content_warning", 1.6)
+    hide screen content_warning
+
+    ## Title screen, each face.
+    show screen main_menu
+    call syc_shot("03_menu_full", 1.0)
+    python:
+        for f in ("happy", "pout", "neutral", "smug"):
+            renpy.get_screen("main_menu").scope["face"] = f
+            renpy.restart_interaction()
+            renpy.pause(0.6, hard=True)
+            renpy.screenshot(os.path.join(SYC_SCREENS, "04_menu_%s.png" % f))
+    hide screen main_menu
+
+    ## Textbox font with a long line.
+    scene bg pro_forest_carriage at cam_drift
+    show penny smiling at cine_pos(0.27, 0.56)
+    $ pe("Thirty-one. Thirty-two. Brother, you skipped one. The crooked one had a face, and it was smiling at us the whole way past.", interact=False)
+    call syc_shot("05_textbox", 1.0)
+
+    ## Notebook: prompt, writing, browsing.
+    $ current_chapter = "Prologue"
+    $ current_place = "Gullielmo Manor, Tristan's bedroom"
+    $ notebook[:] = [{"text": "The forest night. The monster struck me, ignored me, and took only Penelope.", "scene": "Prologue · Gullielmo Manor, Tristan's bedroom"}, {"text": "The cleaner carried a wardrobe alone that took three porters to bring up. \"Clean living.\"", "scene": "Chapter 2 · Hollustia Academy, the dormitory stairs"}, {"text": "The Professor of Diplomacy knew Penelope was taken from the carriage. The official record says fever.", "scene": "Chapter 2 · Lecture hall"}]
+    scene bg pro_ceiling at ceiling_rest
+    show screen note_prompt
+    call syc_shot("06_note_prompt", 1.0)
+    hide screen note_prompt
+    show screen notebook_write(index=2)
+    call syc_shot("07_notebook_opening", 0.5)
+    call syc_shot("08_notebook_written", 3.6)
+    hide screen notebook_write
+    show screen notebook
+    call syc_shot("09_notebook_browse", 0.8)
+    hide screen notebook
+
+    ## P.4 ceiling.
+    scene bg pro_ceiling at ceiling_wake
+    call syc_shot("10_ceiling_wake", 0.4)
+    call syc_shot("11_ceiling_clear", 3.8)
+
+    $ os._exit(0)

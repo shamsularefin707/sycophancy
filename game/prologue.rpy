@@ -149,7 +149,8 @@ label pro_2:
     with heavy_shake
     pause 1.2
     window show
-    "Then it is at the door. I never see it cross the road. It is too tall to fit in the doorway, so it bends, and it throws back its head and howls. The sound goes through the wood and through my teeth. It's nothing from Felix's bestiary. Against the moonlight it is only a shape, ridged like bark, with too many limbs, all bending in the wrong places."
+    "Then it is at the door. I never see it cross the road. It is too tall to fit in the doorway, so it bends, and it throws back its head and howls. The sound goes through the wood and through my teeth."
+    "It's nothing from Felix's bestiary. Against the moonlight it is only a shape, ridged like bark, with too many limbs, all bending in the wrong places."
 
     menu:
         "Shield Penelope with your body":
@@ -236,6 +237,9 @@ label pro_3:
     ## Penny, whole and ordinary, standing in the trees.
     show nightmare_penny full at dream_far, glitch("subtle", "classic", "thick")
     with Dissolve(2.0)
+    ## Tristan sees her: his heart starts to pound.
+    $ renpy.music.set_volume(0.55, delay=0, channel="heart")
+    play heart pro_heartbeat fadein 2.0
     pe "Thirty-four. Thirty-five."
     "She steps into the moonlight, and she looks exactly as she did when it took her. The same red dress. The same ribbon in her grey-white hair. Not a scratch on her. Not a speck of mud on her shoes."
     "She lifts her head."
@@ -248,6 +252,9 @@ label pro_3:
     with Dissolve(0.35)
     pause 0.6
     show nightmare_penny bleed_smile at dream_hold, glitch("normal", "classic", "thick")
+    $ renpy.music.set_volume(0.8, delay=1.5, channel="heart")
+    $ renpy.music.set_volume(0.6, delay=0, channel="breath")
+    play breath pro_heavy_breathing fadein 1.5
     window show
     "It runs from her eyes. Not tears. Blood. It runs down her cheeks in two thin lines and drips from her chin, and she doesn't wipe it away. She doesn't seem to notice it at all."
     pe "Brother. You skipped one."
@@ -259,6 +266,8 @@ label pro_3:
     show nightmare_penny bleed_angry at dream_hold, glitch("normal", "classic", "thin")
     with Dissolve(0.25)
     show nightmare_penny bleed_angry at dream_near, glitch("normal", "classic", "thick")
+    $ renpy.music.set_volume(1.0, delay=2.0, channel="heart")
+    $ renpy.music.set_volume(0.85, delay=2.0, channel="breath")
     "The smile is gone. She walks closer. Every step, the blood runs faster."
     pe "It was right there. It hit you. Why didn't it take you?"
     pe "Why didn't you make it take you?"
@@ -277,8 +286,11 @@ label pro_3:
     with Dissolve(0.1)
     pause 0.5
     stop music
+    stop heart
+    stop breath
     scene black
-    pause 1.2
+    play sound pro_scream
+    pause 1.6
     window show
     th "A scream. It's mine."
     window hide
@@ -286,27 +298,45 @@ label pro_3:
     with dissolve
 
 ################################################################################
-## P.4 — Gullielmo Manor, ten years later. (Unchanged.)
+## P.4 — Gullielmo Manor, ten years later. He wakes, and counts the beams.
 ################################################################################
 
 label pro_4:
     $ speaking = None
+    scene black
+    ## Awake: breathing hard, heart pounding, the ceiling swimming into focus.
+    $ renpy.music.set_volume(1.0, delay=0, channel="heart")
+    $ renpy.music.set_volume(1.0, delay=0, channel="breath")
+    play heart pro_heartbeat
+    play breath pro_heavy_breathing
+    show bg pro_ceiling at ceiling_wake
+    with Dissolve(1.2)
     $ location_card("Gullielmo Manor, Tristan's bedroom", "Before dawn, ten years later")
-    scene bg manor_bedroom_night with dissolve
-    $ cue_music("none. Wind against the shutters.")
     "I wake with my heart trying to climb out of my chest."
     "The ceiling. Dark beams. The smell of cold ash in the hearth. The north wind leaning on the shutters."
     "Home. Gullielmo Manor. I'm sixteen. I'm in my bed. I'm not on the road."
+    play music pro_after_nightmare fadein 8.0
     th "Breathe."
+    $ renpy.music.set_volume(0.6, delay=4.0, channel="breath")
     th "Count the beams. That's what the physician said. Find something real and count it."
+    ## The eye goes from beam to beam.
+    show bg pro_ceiling at ceiling_count_a
+    $ renpy.music.set_volume(0.6, delay=4.0, channel="heart")
     th "One. Two. Three."
-    "My hand finds my shoulder without asking me. The scar runs from the top of the shoulder halfway down my back, three raised ridges, puckered and pale. Ten years, and it still aches in winter. It still aches after the dream."
+    "My hand finds my shoulder without asking me. The scar runs from the top of the shoulder halfway down my back, three raised ridges, puckered and pale."
+    "Ten years, and it still aches in winter. It still aches after the dream."
+    show bg pro_ceiling at ceiling_count_b
+    stop breath fadeout 5.0
+    $ renpy.music.set_volume(0.3, delay=4.0, channel="heart")
     th "Four. Five. Six."
+    stop heart fadeout 4.0
+    show bg pro_ceiling at ceiling_rest
     th "She's not here. She's never here. That's the whole point."
-    $ cue_sfx("knocking")
+    play sound pro_window_knock
     ru "{i}(through the door){/i} Young master? You were shouting again."
     tr "I'm awake, Rudiger."
-    "The door opens a hand's width. Rudiger Samson leans in with a candle. Same age as me, a head taller, with the patient face of someone who has heard me shout in my sleep for most of his life. Mother says he was the thinnest orphan she had ever seen when I dragged him in from the stable yard at seven. Nobody remembers who decided he was staying. I think it was me."
+    "The door opens a hand's width. Rudiger Samson leans in with a candle. Same age as me, a head taller, with the patient face of someone who has heard me shout in my sleep for most of his life."
+    "Mother says he was the thinnest orphan she had ever seen when I dragged him in from the stable yard at seven. Nobody remembers who decided he was staying. I think it was me."
     ru "The forest again?"
     tr "Where else."
     ru "The physician left the poppy tonic in the cabinet."
@@ -336,5 +366,6 @@ label pro_4:
     "Outside, the sky is starting to grey. In a season, I'm supposed to sit the entrance exam for Hollustia Academy."
     "I would rather sit in the forest again."
     scene bg black with dissolve
+    stop music fadeout 3.0
     call title_card("PSYCOFANCY")
-    jump chapter1
+    jump prologue_done

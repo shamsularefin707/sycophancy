@@ -31,18 +31,18 @@ init 999 python:
         store.menu = _pro_menu
 
         def _pro_label(name, abnormal):
-            if name == "pro_4":
+            if name in ("prologue_done", "chapter1") or name.startswith("_main_menu"):
                 _pro_shot()
                 os._exit(0)
         config.label_callback = _pro_label
+        _test_start = "pro_shots_begin"
+        notebook_auto = True
 
 screen pro_shotter():
     zorder 2000
     if _PS:
         timer 1.2 repeat True action Function(_pro_shot)
 
-label splashscreen:
-    if _PS:
-        show screen pro_shotter
-        jump prologue
-    return
+label pro_shots_begin:
+    show screen pro_shotter
+    jump prologue

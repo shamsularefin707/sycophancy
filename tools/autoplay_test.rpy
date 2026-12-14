@@ -47,10 +47,10 @@ init 999 python:
                 os._exit(0)
         config.label_callback = _lc
 
-label splashscreen:
+init 999 python:
     if os.environ.get("SYC_AUTOTEST"):
-        jump start
-    return
+        _test_start = "start"
+        notebook_auto = True
 
 init 999 python:
     if os.environ.get("SYC_AUTOTEST"):

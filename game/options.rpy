@@ -11,8 +11,10 @@ Story and art direction by Md. Shamsul Arefin.
 This is a playtest build: the Prologue has its final art and sound; the
 chapters after it still use placeholder backgrounds, CGs and music.
 
-Fonts: Cinzel and Spectral, under the SIL Open Font License.
-Prologue music: Skye Ash (SKYETUNES 2015).
+Fonts: Cinzel, Spectral, Crimson Text, IM Fell English SC and Kalam, under the SIL Open Font License.
+Prologue music: Skye Ash (SKYETUNES 2015); "Calamity" by Alisha Penny (Creative Commons Collection 2015).
+Title music: "Piano Instrumental 6" by AlkaKrab.
+Sound effects: heartbeat by Soundious, scream by PopcornVevo.
 "Bloodsplatter FX Pack" © 2020 Mia Rosado (BlueRoseSonata), CC-BY 4.0.
 Dynamic Glitch & RGB Split Shader by GRIMUMU.
 """)
