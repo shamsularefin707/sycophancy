@@ -237,17 +237,18 @@ jobs:
           # A new number in VERSION publishes a versioned release (v<VERSION>) once, marked latest.
           if [ -f "$GITHUB_WORKSPACE/VERSION" ]; then
             T="v$(tr -d ' \n' < "$GITHUB_WORKSPACE/VERSION")"
-            if ! gh release view "$T" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              notes_file="$GITHUB_WORKSPACE/release-notes/$T.md"
-              body="$note"
-              [ -f "$notes_file" ] && body="$(cat "$notes_file")
+            notes_file="$GITHUB_WORKSPACE/release-notes/$T.md"
+            body="$note"
+            [ -f "$notes_file" ] && body="$(cat "$notes_file")
 
           $note"
+            if ! gh release view "$T" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
               gh release create "$T" -R "$GITHUB_REPOSITORY" --latest --target "$GITHUB_SHA" \
                 --title "Psycofancy Part 1 $T" --notes "$body" "${files[@]}"
             else
               # Same version, newer build: replace its files with this build's.
               gh release upload "$T" "${files[@]}" -R "$GITHUB_REPOSITORY" --clobber
+              gh release edit "$T" -R "$GITHUB_REPOSITORY" --notes "$body" || true
             fi
           fi
 
