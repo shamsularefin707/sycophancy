@@ -168,6 +168,34 @@ jobs:
           ls -la "$RUNNER_TEMP/dist"
           ls "$RUNNER_TEMP/dist"/*.apk
 
+      - name: Trim the APK to arm64 only
+        # Ren'Py builds a universal APK with the engine three times (arm64-v8a,
+        # armeabi-v7a, x86_64). Keep arm64-v8a only, then realign and re-sign
+        # with the same key so it still installs over earlier builds.
+        if: steps.android.outcome == 'success'
+        continue-on-error: true
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          set -euo pipefail
+          apk="$(ls "$RUNNER_TEMP"/dist/*.apk | head -1)"
+          bt="$(find "$RENPY/rapt" -type f -name apksigner -path '*build-tools*' | sort -V | tail -1)"
+          bt="$(dirname "$bt")"
+          [ -x "$bt/zipalign" ] || { echo "::warning::build-tools not found; shipping the universal APK."; exit 0; }
+          pass="${KS_PASS:-android}"
+          alias="$(keytool -list -keystore android.keystore -storepass "$pass" | awk -F, '/PrivateKeyEntry/{print $1; exit}')"
+          echo "Before: $(du -h "$apk" | cut -f1)"; unzip -l "$apk" 'lib/*' | tail -n +4 | awk '{print $4}' | cut -d/ -f2 | sort -u
+          work="$RUNNER_TEMP/apktrim"; rm -rf "$work"; mkdir -p "$work"
+          cp "$apk" "$work/in.apk"
+          zip -q -d "$work/in.apk" 'lib/armeabi-v7a/*' 'lib/x86_64/*' 'lib/x86/*' 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.EC' 'META-INF/*.MF' || true
+          unzip -l "$work/in.apk" 'lib/arm64-v8a/*' | grep -q librenpython.so
+          "$bt/zipalign" -p -f 4 "$work/in.apk" "$work/aligned.apk"
+          "$bt/apksigner" sign --ks android.keystore --ks-key-alias "$alias" \
+            --ks-pass "pass:$pass" --key-pass "pass:$pass" --out "$work/signed.apk" "$work/aligned.apk"
+          "$bt/apksigner" verify --print-certs "$work/signed.apk" | head -3
+          mv "$work/signed.apk" "$apk"
+          echo "After: $(du -h "$apk" | cut -f1)"; unzip -l "$apk" 'lib/*' | tail -n +4 | awk '{print $4}' | cut -d/ -f2 | sort -u
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -191,7 +219,7 @@ jobs:
           for f in *-linux.tar.bz2; do mv "$f" "Psycofancy-Part1-Linux.tar.bz2"; files+=("Psycofancy-Part1-Linux.tar.bz2"); done
           for f in *.deb; do mv "$f" "Psycofancy-Part1-Linux.deb"; files+=("Psycofancy-Part1-Linux.deb"); done
           for f in *.apk; do [ -e "$f" ] || continue; mv "$f" "Psycofancy-Part1-Android.apk"; files+=("Psycofancy-Part1-Android.apk"); done
-          note="Build $N from ${GITHUB_SHA::7}. Windows: unzip the whole folder and run Psycofancy.exe. Linux (Ubuntu, Mint, Debian): install the .deb with 'sudo apt install ./Psycofancy-Part1-Linux.deb' or by double-clicking it, then start Psycofancy from the app menu; on any other distro, extract the .tar.bz2 and run Psycofancy.sh. Android: open the .apk on the phone and allow installing from this source."
+          note="Build $N from ${GITHUB_SHA::7}. Windows: unzip the whole folder and run Psycofancy.exe. Linux (Ubuntu, Mint, Debian): install the .deb with 'sudo apt install ./Psycofancy-Part1-Linux.deb' or by double-clicking it, then start Psycofancy from the app menu; on any other distro, extract the .tar.bz2 and run Psycofancy.sh. Android (64-bit phones): open the .apk on the phone and allow installing from this source."
           if [ "${{ steps.android.outcome }}" != "success" ]; then note="$note (The Android build failed this time; see the ci-logs release.)"; fi
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
             T="$GITHUB_REF_NAME"
