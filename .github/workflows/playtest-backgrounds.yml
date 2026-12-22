@@ -55,7 +55,10 @@ jobs:
         run: |
           V="$(tr -d ' \n' < VERSION)-newbg"
           sed -i -E "s/^define config.version = \".*\"/define config.version = \"$V\"/" game/options.rpy
-          grep 'config.version' game/options.rpy
+          # Own save folder: the Prologue plays on first launch even if the normal
+          # build has been played, and the normal saves are left alone.
+          sed -i -E 's/^(define config.save_directory = ".*)"/\1-newbg"/' game/options.rpy
+          grep -E 'config.(version|save_directory)' game/options.rpy
 
       - name: Lint
         run: |
