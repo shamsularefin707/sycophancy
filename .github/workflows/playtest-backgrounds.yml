@@ -1,0 +1,112 @@
+name: Build background playtest
+
+# Windows and Linux builds of the new-backgrounds playtest branch only.
+# Files are attached to the workflow run. It makes no releases, so the
+# "playtest" and versioned releases are never touched.
+
+on:
+  push:
+    branches: ["playtest/**"]
+
+permissions:
+  contents: read
+
+env:
+  RENPY_VERSION: "8.6.2"
+  RENPY: /home/runner/renpy-sdk
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Restore Ren'Py SDK cache
+        id: sdk-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.RENPY }}
+          key: renpy-${{ env.RENPY_VERSION }}-rapt-v1
+
+      - name: Download Ren'Py SDK and RAPT
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          V="$RENPY_VERSION"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/$V/renpy-$V-sdk.tar.bz2"
+          curl -fsSL -o rapt.zip "https://www.renpy.org/dl/$V/renpy-$V-rapt.zip"
+          tar xjf sdk.tar.bz2
+          rm -rf "$RENPY" && mv "renpy-$V-sdk" "$RENPY"
+          mkdir rapt-unzip && unzip -q rapt.zip -d rapt-unzip
+          # The zip holds a single top-level folder; it becomes <sdk>/rapt.
+          root="$(find rapt-unzip -mindepth 1 -maxdepth 1 -type d | head -1)"
+          if [ -f "rapt-unzip/android.py" ]; then root="rapt-unzip"; fi
+          rm -rf "$RENPY/rapt" && mv "$root" "$RENPY/rapt"
+          ls "$RENPY" "$RENPY/rapt"
+
+      - name: Stamp the build name
+        run: |
+          V="$(tr -d ' \n' < VERSION)-newbg"
+          sed -i -E "s/^define config.version = \".*\"/define config.version = \"$V\"/" game/options.rpy
+          grep 'config.version' game/options.rpy
+
+      - name: Lint
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/logs"
+          "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" lint 2>&1 | tee "$RUNNER_TEMP/logs/lint.txt"
+
+      - name: Build Windows
+        id: win
+        run: |
+          set -eo pipefail
+          "$RENPY/renpy.sh" "$RENPY/launcher" distribute "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/dist" --package win 2>&1 | tee "$RUNNER_TEMP/logs/windows.txt"
+          ls -la "$RUNNER_TEMP/dist"
+
+      - name: Build Linux
+        id: linux
+        run: |
+          set -eo pipefail
+          "$RENPY/renpy.sh" "$RENPY/launcher" distribute "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/dist" --package linux 2>&1 | tee "$RUNNER_TEMP/logs/linux.txt"
+          ls -la "$RUNNER_TEMP/dist"
+
+      - name: Play the Prologue and take screenshots
+        timeout-minutes: 12
+        run: |
+          set -eo pipefail
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri >/dev/null 2>&1 || true
+          cp tools/prologue_shots.rpy game/
+          mkdir -p "$RUNNER_TEMP/shots"
+          SYC_PROSHOTS="$RUNNER_TEMP/shots" SDL_AUDIODRIVER=dummy timeout 600 \
+            xvfb-run -a -s "-screen 0 1280x720x24" "$RENPY/renpy.sh" "$GITHUB_WORKSPACE" 2>&1 | tail -40 || true
+          rm -f game/prologue_shots.rpy game/prologue_shots.rpyc
+          echo "shots: $(ls "$RUNNER_TEMP/shots" | wc -l)"
+          if [ -f traceback.txt ]; then cat traceback.txt; exit 1; fi
+
+      - name: Upload the screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: prologue-screenshots
+          path: ${{ runner.temp }}/shots/*.png
+          retention-days: 30
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Psycofancy-new-backgrounds-Windows
+          path: ${{ runner.temp }}/dist/*.zip
+          retention-days: 30
+
+      - name: Upload Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Psycofancy-new-backgrounds-Linux
+          path: ${{ runner.temp }}/dist/*.tar.bz2
+          retention-days: 30

@@ -32,6 +32,10 @@ label pro_1:
     "The road through the forest is barely wider than the carriage. Roots as thick as a man's arm cross it, and every jolt rocks us on our seats. The trees lean in on both sides, black against the last of the light."
     "For a six-year-old, counting trees is a fine sport."
 
+    ## Inside the carriage for the conversation.
+    show bg pro_carriage_inside at cam_inside
+    with Dissolve(1.5)
+
     ## Two on screen at a time: Tristan and Penny first.
     show tristan silhouette at cine_pos(0.27, 0.56), focus("tristan")
     show penny smug at cine_pos(0.72, 0.56), focus("penny"), breathe
@@ -94,7 +98,7 @@ label pro_2:
     stop hooves fadeout 3.0
     stop insects fadeout 3.0
     $ speaking = None
-    show bg pro_forest_carriage at cam_dread
+    show bg pro_forest_carriage_night at cam_dread
     with slowdissolve
     $ location_card("The northern monster forest", "Night")
     pause 2.0
@@ -109,6 +113,9 @@ label pro_2:
     play sound pro_horse_screech
     with side_shake
     with heavy_shake
+    ## The lamps go out.
+    show bg pro_carriage_inside_night at cam_inside
+    with Dissolve(0.2)
     pause 0.8
     window show
     "The carriage tips, slams back down. The lamp in the window gutters and goes out. Outside, men are shouting, Felix's voice above all of them."
@@ -131,7 +138,7 @@ label pro_2:
 
     ## The monster, from afar. Background out of focus.
     window hide
-    show bg pro_forest_road at cam_blur_far
+    show bg pro_forest_night at cam_blur_far
     show moon_glow at glow_far
     show monster at monster_far
     with Dissolve(1.5)
@@ -142,7 +149,7 @@ label pro_2:
     ## The monster, close. Blood across the lens.
     window hide
     play sfx2 pro_monster_roar
-    scene bg pro_forest_road at cam_blur_close
+    scene bg pro_forest_night at cam_blur_close
     show moon_glow at glow_close
     show monster at monster_close
     show blood_spray at blood_burst(1.6, 0.8)
@@ -180,7 +187,7 @@ label pro_2:
     ## Penny taken. First the shaded drawing, then the flat one, while
     ## Tristan's sight goes.
     window hide
-    scene bg pro_forest_road at cam_blur_close
+    scene bg pro_forest_night at cam_blur_close
     show penny taken_shaded at taken_pos
     show blood_splat at blood_stay(0.2) zorder 29
     with dissolve
@@ -335,6 +342,8 @@ label pro_4:
     play sound pro_window_knock
     ru "{i}(through the door){/i} Young master? You were shouting again."
     tr "I'm awake, Rudiger."
+    show bg pro_bedroom at cam_bedroom
+    with Dissolve(1.0)
     "The door opens a hand's width. Rudiger Samson leans in with a candle. Same age as me, a head taller, with the patient face of someone who has heard me shout in my sleep for most of his life."
     "Mother says he was the thinnest orphan she had ever seen when I dragged him in from the stable yard at seven. Nobody remembers who decided he was staying. I think it was me."
     ru "The forest again?"
@@ -355,6 +364,8 @@ label pro_4:
     if c_prologue_2 == 2:
         ru "You always say that, and you never are. Goodnight, young master."
         "The door closes. The candle goes with it."
+    show bg pro_ceiling at ceiling_rest
+    with Dissolve(1.5)
     "I lie in the dark and let the cold thought come, the one that always comes after. It's ugly. It's the only comfort I have."
     th "Even if she had lived, she wouldn't have lived long."
     th "Grey-white hair. Every physician in Aionia knows what it means. The Pale Curse. Children with that hair burn bright and go out early. Twelve years. Fourteen, if they're lucky."

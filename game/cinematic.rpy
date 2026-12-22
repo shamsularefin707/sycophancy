@@ -39,10 +39,17 @@ define audio.menu_music = "audio/bgm/menu_music.ogg"
 
 ## Backgrounds are 1360x800, a little bigger than the screen, so the camera
 ## has room to drift.
-image bg pro_forest_road = "images/prologue/forest_road.png"
-image bg pro_forest_carriage = "images/prologue/forest_road_carriage.png"
-image bg pro_forest_nightmare = "images/prologue/forest_nightmare.png"
-image bg pro_ceiling = "images/prologue/ceiling.png"
+## Playtest of the new Prologue backgrounds. The originals are still in
+## images/prologue/; the title screen keeps using forest_nightmare.png.
+image bg pro_forest_road = "images/prologue/new_bg/newbg_forest_road.png"
+image bg pro_forest_night = "images/prologue/new_bg/newbg_forest_road_night.png"
+image bg pro_forest_carriage = "images/prologue/new_bg/newbg_forest_road_carriage.png"
+image bg pro_forest_carriage_night = "images/prologue/new_bg/newbg_forest_road_carriage_night.png"
+image bg pro_carriage_inside = "images/prologue/new_bg/newbg_carriage_interior_dusk.png"
+image bg pro_carriage_inside_night = "images/prologue/new_bg/newbg_carriage_interior_night.png"
+image bg pro_forest_nightmare = "images/prologue/new_bg/newbg_forest_nightmare.png"
+image bg pro_ceiling = "images/prologue/new_bg/newbg_ceiling.png"
+image bg pro_bedroom = "images/prologue/new_bg/newbg_manor_bedroom_night.png"
 
 image penny neutral = "images/prologue/penny_bust_neutral.png"
 image penny pouting = "images/prologue/penny_bust_pouting.png"
@@ -172,6 +179,20 @@ transform cam_drift:
     linear 40.0 xalign 1.0
     linear 40.0 xalign 0.0
     repeat
+
+## Inside the carriage: centred, with a slow creep forward.
+transform cam_inside:
+    subpixel True
+    matrixcolor GRADE_NIGHT
+    xalign 0.5 yalign 0.5 zoom 1.0 blur 0
+    ease 30.0 zoom 1.06
+
+## The bedroom door, seen from the bed.
+transform cam_bedroom:
+    subpixel True
+    matrixcolor BrightnessMatrix(0.0)
+    xalign 0.5 yalign 0.5 yoffset 0 zoom 1.0 blur 0
+    ease 24.0 zoom 1.06
 
 ## The quiet: colour drains, the camera creeps in.
 transform cam_dread:
